@@ -22,6 +22,7 @@ jobs:
           npm install -D @capacitor/cli@6
           npx cap init "Harini Farms" com.harinifarms.app --web-dir=www
           npx cap add android
+          sed -i 's|</manifest>|<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" /><uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" /></manifest>|' android/app/src/main/AndroidManifest.xml
           npx cap sync android
       - name: Build APK
         run: cd android && ./gradlew assembleDebug
