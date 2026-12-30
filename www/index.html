@@ -1,325 +1,1279 @@
-<!DOCTYPE html>
-<html>
-<head>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HARINI FARMS</title>
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>HARINI FARMS</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#f8f9fb;padding-bottom:78px}
-#splash{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fbfcfe}
-.logo{display:flex;align-items:center;gap:8px}
-.bird{font-size:62px;transform:scaleX(-1);display:inline-block}
-.logo h1{color:#063a8a;font-size:38px;letter-spacing:1px}
-.tag{margin-top:38px;font-weight:bold;font-size:15px}
-.btn{display:none;margin-top:55px;width:300px;max-width:82vw;height:58px;border:0;border-radius:40px;background:#2f6df6;color:#fff;font-size:18px;font-weight:bold;box-shadow:0 8px 20px #2f6df655}
-#loadBox{width:82vw;margin-top:65px;display:none}
-#chicken{font-size:26px;position:relative;left:0;transition:left 2s linear}
-.loadLine{height:3px;background:#e5e7eb}
-#loadFill{height:3px;background:#111827;width:0;transition:width 2s linear}
-#app{display:none}
-header{background:#fff;padding:12px;display:flex;align-items:center;gap:8px}
-.hlogo{display:flex;align-items:center;gap:3px}
-.hlogo .bird{font-size:34px}
-.hlogo b{color:#063a8a;font-size:20px}
-.loc{background:#f8fafc;border:1px solid #eef2f7;border-radius:25px;padding:9px 12px;font-size:13px;max-width:140px;white-space:nowrap;overflow:hidden}
-.icons{margin-left:auto;display:flex;align-items:center;gap:16px;font-size:22px}
-.bell{position:relative}
-.bell span{position:absolute;top:-8px;right:-8px;background:red;color:#fff;font-size:11px;width:18px;height:18px;border-radius:50%;display:grid;place-items:center}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}body{background:#f8f9fb;padding-bottom:78px}
+#splash{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.bird{font-size:62px;transform:scaleX(-1);display:inline-block}.logo{display:flex;align-items:center;gap:8px}
+.logo h1{color:#063a8a;font-size:36px}.tag{margin-top:35px;font-weight:bold}
+.btn{display:none;margin-top:50px;width:300px;height:58px;border:0;border-radius:40px;background:#2f6df6;color:#fff;font-size:18px;font-weight:bold}
+#loadBox{width:82vw;margin-top:60px}#chicken{font-size:26px;position:relative;left:0;transition:left 2s}
+.loadLine{height:3px;background:#e5e7eb}#loadFill{height:3px;background:#111;width:0;transition:width 2s}
+#app{display:none}header{background:#fff;padding:12px;display:flex;align-items:center;gap:8px}
+.hlogo b{color:#063a8a}.hlogo .bird{font-size:32px}
+.loc{background:#f8fafc;border:1px solid #eee;border-radius:25px;padding:9px;font-size:13px;max-width:135px;overflow:hidden;white-space:nowrap}
+.icons{margin-left:auto;display:flex;gap:14px;align-items:center;font-size:22px}
+.bell{position:relative;background:none;border:0;font-size:22px;padding:6px}
+.bell span{position:absolute;top:-2px;right:-2px;background:red;color:#fff;font-size:11px;width:18px;height:18px;border-radius:50%;display:grid;place-items:center}
 .profile{background:#159947;color:#fff;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:bold}
-.searchrow{display:flex;gap:10px;padding:8px 14px 14px;background:#fff}
-.search{flex:1;display:flex;align-items:center;gap:10px;border:1px solid #e2e8f0;border-radius:16px;padding:0 16px;color:#94a3b8}
-.search input{border:0;outline:0;height:54px;width:100%;font-size:16px}
-.filter{border:1px solid #e2e8f0;background:#fff;border-radius:16px;padding:0 16px;font-size:15px}
-.banner{margin:14px;border-radius:22px;color:#fff;padding:24px;min-height:185px;position:relative;overflow:hidden}
-.banner small{opacity:.85}
-.banner h2{font-size:27px;margin:7px 0 10px}
-.banner p{opacity:.9;line-height:1.4;width:60%}
-.browse{margin-top:18px;background:#fff;color:#1769ff;border:0;border-radius:12px;padding:12px 24px;font-weight:bold}
-.art{position:absolute;right:16px;bottom:18px;font-size:72px}
-.dots{text-align:center}
-.dots i{display:inline-block;width:8px;height:8px;border-radius:10px;background:#cbd5e1;margin:3px}
-.dots i.on{width:30px;background:#111827}
+.searchrow{display:flex;gap:10px;padding:10px 14px;background:#fff}
+.search{flex:1;display:flex;gap:10px;border:1px solid #e2e8f0;border-radius:16px;padding:0 14px;align-items:center}
+.search input{border:0;outline:0;height:52px;width:100%;font-size:16px}
+.filter{border:1px solid #e2e8f0;background:#fff;border-radius:16px;padding:0 14px}
+.banner{margin:14px;border-radius:22px;color:#fff;padding:24px;min-height:180px;position:relative}
+.banner h2{font-size:26px;margin:8px 0}.banner p{width:62%;line-height:1.4}
+.browse{margin-top:16px;background:#fff;color:#1769ff;border:0;border-radius:12px;padding:12px 22px;font-weight:bold}
+.art{position:absolute;right:16px;bottom:16px;font-size:70px}.dots{text-align:center}
+.dots i{display:inline-block;width:8px;height:8px;border-radius:10px;background:#cbd5e1;margin:3px}.dots i.on{width:28px;background:#111}
 .tabs{margin:14px;background:#f1f5f9;border-radius:30px;display:flex;padding:4px}
-.tabs button{flex:1;border:0;background:none;padding:14px;border-radius:30px;font-size:16px;color:#64748b}
-.tabs button.on{background:#111827;color:#fff;font-weight:bold}
-.sec{padding:8px 16px}
-.secHead{display:flex;justify-content:space-between;align-items:start}
-.sec h2{font-size:21px}
-.sec .sub{color:#64748b;font-size:13px;margin-top:4px}
-.see{color:#1769ff;font-size:14px}
-.finding{text-align:center;color:#64748b;padding:28px 0;font-size:14px}
-.finding .fc{font-size:22px;animation:walk 1.2s ease-in-out infinite alternate}
-@keyframes walk{from{transform:translateX(-55px)}to{transform:translateX(55px)}}
-.notice{background:#eff6ff;border:1px solid #bfdbfe;border-radius:14px;padding:14px;margin:14px 0;color:#334155;font-size:14px;line-height:1.45}
-.notice b{color:#1d4ed8}
+.tabs button{flex:1;border:0;background:none;padding:14px;border-radius:30px;color:#64748b}
+.tabs button.on{background:#111;color:#fff;font-weight:bold}
+.sec{padding:8px 16px}.secHead{display:flex;justify-content:space-between}.sub{color:#64748b;font-size:13px;margin-top:4px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
 .card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 10px #0001}
-.pic{height:130px;display:grid;place-items:center;font-size:76px;position:relative;background:linear-gradient(135deg,#fef3c7,#fed7aa)}
-.dist{position:absolute;left:8px;top:8px;background:#111827;color:#fff;font-size:11px;padding:5px 8px;border-radius:8px}
-.heart{position:absolute;right:8px;top:8px;background:#fff;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:18px}
-.cardBody{padding:12px}
-.cardBody h3{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.price{font-weight:bold;margin:8px 0}
-.price s{color:#94a3b8;font-weight:normal;font-size:13px}
-.seller{color:#1769ff;font-size:13px}
-.place,.new{color:#64748b;font-size:12px;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cardBtns{display:flex;gap:8px;margin-top:12px}
-.cardBtns button{flex:1;padding:11px 0;border-radius:10px;border:1px solid #cbd5e1;background:#fff;font-weight:bold}
-.cardBtns .buy{background:#111827;color:#fff;border:0}
-.bottom{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e5e7eb;display:flex;z-index:5}
-.bottom div{flex:1;text-align:center;padding:9px 0 7px;color:#64748b;font-size:12px}
-.bottom div span{display:block;font-size:22px}
-.bottom div.on{color:#111827;font-weight:bold}
-#sheetBg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:10}
-#sheet{position:absolute;left:0;right:0;bottom:0;top:105px;background:#fff;border-radius:28px 28px 0 0;padding:12px 22px;overflow:auto;animation:up .25s}
-@keyframes up{from{transform:translateY(60px)}}
-.handle{width:55px;height:5px;background:#cbd5e1;border-radius:10px;margin:0 auto 20px}
-#sheet h2{font-size:22px}
-#sheet .sub{color:#64748b;margin:5px 0 18px;font-size:14px}
-.close{position:absolute;right:24px;top:45px;font-size:26px;background:none;border:0}
-.locSearch{display:flex;gap:12px;align-items:center;background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:0 16px;margin-bottom:10px}
-.locSearch input{border:0;outline:0;background:none;height:54px;width:100%;font-size:16px}
-.row{display:flex;gap:14px;align-items:center;padding:15px 6px;border-bottom:1px solid #f1f5f9;cursor:pointer;border-radius:14px}
-.row.sel{background:#ecfdf5}
-.row b{font-size:16px}
-.row p{color:#64748b;margin-top:3px;font-size:13px}
-.circle{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:22px;background:#eff6ff;flex-shrink:0}
-.green{background:#ecfdf5}
-.hubs{color:#94a3b8;font-weight:bold;letter-spacing:1px;margin:22px 0 6px;font-size:13px}
-.pin{font-size:19px;color:#64748b;width:34px;text-align:center}
-.tick{margin-left:auto;background:#111827;color:#fff;width:26px;height:26px;border-radius:50%;display:grid;place-items:center}
-.spin{width:24px;height:24px;border:3px solid #bfdbfe;border-top-color:#1769ff;border-radius:50%;animation:sp 1s linear infinite}
-@keyframes sp{to{transform:rotate(360deg)}}
-#gpsPop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20}
-.gpsBox{background:#f7f8ec;margin:150px 22px;border-radius:28px;padding:28px 26px}
-.gpsBox h3{font-size:20px;line-height:1.35;font-weight:normal}
-.gpsBox p{margin:16px 0;line-height:1.5;font-size:15px}
-.gpsRow{display:flex;gap:16px;margin:18px 0;line-height:1.5;font-size:15px}
-.gpsRow span{color:#556b1f;font-size:22px}
-.gpsBox a{color:#556b1f}
-#gpsWait{display:none;color:#b91c1c;font-weight:bold}
-.gpsBtns{display:flex;gap:12px;justify-content:flex-end;margin-top:22px}
-.gpsBtns button{border-radius:30px;padding:13px 24px;font-size:16px}
-.noBtn{background:none;border:1px solid #777}
-.onBtn{background:#435c14;color:#fff;border:0}
-</style>
-</head>
-<body>
+.pic{height:125px;display:grid;place-items:center;font-size:72px;position:relative;background:linear-gradient(135deg,#fef3c7,#fed7aa)}
+.dist{position:absolute;left:8px;top:8px;background:#111;color:#fff;font-size:11px;padding:5px 8px;border-radius:8px}
+.cardBody{padding:12px}.cardBody h3{font-size:15px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.price{font-weight:bold;margin:8px 0}.seller{color:#1769ff;font-size:13px}.place{color:#64748b;font-size:12px;margin-top:5px}
+.cardBtns{display:flex;gap:8px;margin-top:12px}.cardBtns button{flex:1;padding:11px 0;border-radius:10px;border:1px solid #cbd5e1;background:#fff;font-weight:bold}
+.cardBtns .buy{background:#111;color:#fff;border:0}
+.bottom{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #eee;display:flex;z-index:5}
+.bottom div{flex:1;text-align:center;padding:9px 0;color:#64748b;font-size:12px}.bottom span{display:block;font-size:22px}
+#sheetBg,#notiBg{display:none;position:fixed;inset:0;background:#0007;z-index:50}
+#sheet,#notiSheet{position:absolute;left:0;right:0;bottom:0;top:100px;background:#fff;border-radius:28px 28px 0 0;padding:16px 22px;overflow:auto}
+.handle{width:55px;height:5px;background:#cbd5e1;border-radius:10px;margin:0 auto 18px}
+.close{position:absolute;right:24px;top:42px;font-size:26px;background:none;border:0}
+.row,.noti{display:flex;gap:14px;align-items:center;padding:15px 4px;border-bottom:1px solid #f1f5f9}
+.row p,.noti p{color:#64748b;font-size:13px;margin-top:3px;line-height:1.4}
+.circle,.notiIcon{width:46px;height:46px;border-radius:50%;background:#eff6ff;display:grid;place-items:center;font-size:22px;flex-shrink:0}
+.locSearch{display:flex;gap:10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:0 14px;margin:14px 0}
+.locSearch input{border:0;outline:0;background:none;height:52px;width:100%}
+.clearBtn{width:100%;padding:14px;border:0;border-radius:14px;background:#111;color:#fff;font-weight:bold;margin:18px 0}
+.notice{background:#eff6ff;border-radius:14px;padding:14px;margin:12px 0;font-size:14px}
+</style></head><body>
 
 <div id="splash">
-  <div class="logo"><span class="bird">🦅</span><h1>HARINI FARMS</h1></div>
-  <p class="tag">India's Most Premier Rooster Marketplace</p>
-  <div id="loadBox"><div id="chicken">🐔</div><div class="loadLine"><div id="loadFill"></div></div></div>
-  <button class="btn" id="startBtn" onclick="openApp()">Get Started &nbsp;→</button>
+<div class="logo"><span class="bird">🦅</span><h1>HARINI FARMS</h1></div>
+<p class="tag">India's Most Premier Rooster Marketplace</p>
+<div id="loadBox"><div id="chicken">🐔</div><div class="loadLine"><div id="loadFill"></div></div></div>
+<button class="btn" id="startBtn" onclick="openApp()">Get Started →</button>
 </div>
 
 <div id="app">
-  <header>
-    <div class="hlogo"><span class="bird">🦅</span><b>HARINI FARMS</b></div>
-    <button class="loc" id="locBtn" onclick="openSheet()">📍 Pothepalle ⌄</button>
-    <div class="icons"><div class="bell">🔔<span>3</span></div><div>♡</div><div class="profile">S</div></div>
-  </header>
-  <div class="searchrow">
-    <div class="search">🔍<input placeholder="Search by Name" oninput="renderProducts(this.value)"></div>
-    <button class="filter">☰ Filter</button>
-  </div>
-  <div class="banner" id="banner"></div>
-  <div class="dots" id="dots"></div>
-  <div class="tabs">
-    <button class="on" onclick="tab(this)">Products</button>
-    <button onclick="tab(this)">Vendors</button>
-  </div>
-  <div class="sec">
-    <div class="secHead"><div><h2>Recommended For You</h2><p class="sub">New and popular birds for you</p></div><span class="see">See All &gt;</span></div>
-    <div id="recBox"></div>
-  </div>
-  <div class="sec">
-    <div class="secHead"><div><h2 id="nearTitle">Products Near Pothepalle</h2><p class="sub" id="nearSub">Available in &amp; around Pothepalle</p></div><span class="see">See All &gt;</span></div>
-    <div id="nearBox"></div>
-  </div>
-  <nav class="bottom">
-    <div class="on"><span>🏪</span>Marketplace</div>
-    <div><span>🛍️</span>Store</div>
-    <div><span>🐷</span>Savings</div>
-    <div><span>🛡️</span>Vendor</div>
-    <div><span>💬</span>Chat</div>
-  </nav>
+<header><div class="hlogo"><span class="bird">🦅</span><b>HARINI FARMS</b></div>
+<button class="loc" id="locBtn" onclick="openSheet()">📍 Pothepalle ⌄</button>
+<div class="icons"><button class="bell" id="bellBtn">🔔<span id="bellCount">0</span></button><div>♡</div><div class="profile">S</div></div></header>
+
+<div class="searchrow"><div class="search">🔍<input placeholder="Search by Name" oninput="renderProducts(this.value)"></div><button class="filter">☰ Filter</button></div>
+<div class="banner" id="banner"></div><div class="dots" id="dots"></div>
+<div class="tabs"><button class="on" onclick="tab(this)">Products</button><button onclick="tab(this)">Vendors</button></div>
+
+<div class="sec"><div class="secHead"><div><h2>Recommended For You</h2><p class="sub">New and popular birds for you</p></div><span>See All &gt;</span></div><div id="recBox"></div></div>
+<div class="sec"><div class="secHead"><div><h2 id="nearTitle">Products Near Pothepalle</h2><p class="sub" id="nearSub">Available in &amp; around Pothepalle</p></div><span>See All &gt;</span></div><div id="nearBox"></div></div>
+
+<nav class="bottom"><div><span>🏪</span>Marketplace</div><div><span>🛍️</span>Store</div><div><span>🐷</span>Savings</div><div><span>🛡️</span>Vendor</div><div><span>💬</span>Chat</div></nav>
 </div>
 
-<div id="sheetBg"><div id="sheet">
-  <div class="handle"></div>
-  <button class="close" onclick="closeSheet()">✕</button>
-  <h2>Choose Location</h2>
-  <p class="sub">Select your poultry market city</p>
-  <div class="locSearch">🔍<input id="locInput" placeholder="Search city or state..." oninput="searchPlace(this.value)"></div>
-  <div id="locList"></div>
-</div></div>
+<div id="notiBg"><div id="notiSheet"><div class="handle"></div><button class="close" onclick="closeNoti()">✕</button>
+<h2>🔔 Notifications</h2><p class="sub">Giveaway, plans, 50 km lopu products</p><div id="notiList"></div>
+<button class="clearBtn" onclick="clearNotis()">Anni Clear Chey</button></div></div>
 
-<div id="gpsPop"><div class="gpsBox">
-  <h3>For a better experience, your device will need to use Location Accuracy</h3>
-  <p>The following settings should be on:</p>
-  <div class="gpsRow"><span>📍</span><div>Device location</div></div>
-  <div class="gpsRow"><span>◎</span><div>Location Accuracy, which provides more accurate location for apps and services. To do this, Google periodically processes information about device sensors and wireless signals from your device to crowdsource wireless signal locations. These are used without identifying you to improve location accuracy and location-based services and to improve, provide, and maintain Google's services based on Google's and third parties' legitimate interests to serve users' needs. This may use cellular data when you are not connected to Wi-Fi.</div></div>
-  <p>You can change this at any time in location settings. <a>Manage settings</a> or <a>learn more</a></p>
-  <p id="gpsWait"></p>
-  <div class="gpsBtns">
-    <button class="noBtn" onclick="noThanks()">No thanks</button>
-    <button class="onBtn" id="turnBtn" onclick="turnOn()">Turn on</button>
-  </div>
-</div></div>
+<div id="sheetBg"><div id="sheet"><div class="handle"></div><button class="close" onclick="closeSheet()">✕</button>
+<h2>Choose Location</h2><p class="sub">Select your poultry market city</p>
+<div class="locSearch">🔍<input placeholder="Search city..." oninput="searchPlace(this.value)"></div><div id="locList"></div></div></div>
 
 <script>
 let slides=[
 {bg:"#123fbc",t:"Premium Roosters",p:"500+ verified listings from trusted farms",a:"🐓"},
+{bg:"#7c3aed",t:"🎁 Monthly Giveaway",p:"Prathi nela Lucky Draw! Miss avvakunda participate chey",a:"🎁"},
 {bg:"#07864b",t:"Subscribe & Save",p:"Unlock exclusive member pricing & guides",a:"⭐"},
-{bg:"#d96c00",t:"Easy EMI Plans",p:"Own your dream bird from ₹2,083/month",a:"🐓"}
-],i=0,timer,startX=0,appOpened=false,gpsTimer=null,decided=false;
-let selectedLocation={name:"Pothepalle",lat:19.35,lon:79.48};
-
-let hubs=[["Hyderabad","Telangana",17.385,78.486],["Vijayawada","Andhra Pradesh",16.506,80.648],["Visakhapatnam","Andhra Pradesh",17.686,83.218],["Guntur","Andhra Pradesh",16.306,80.436],["Tirupati","Andhra Pradesh",13.628,79.419],["Warangal","Telangana",17.968,79.594],["Karimnagar","Telangana",18.438,79.128],["Nizamabad","Telangana",18.672,78.094],["Kurnool","Andhra Pradesh",15.828,78.037],["Rajahmundry","Andhra Pradesh",17.000,81.804],["Bangalore","Karnataka",12.971,77.594],["Chennai","Tamil Nadu",13.082,80.270],["Mumbai","Maharashtra",19.076,72.877],["Delhi","Delhi",28.613,77.209],["Pune","Maharashtra",18.520,73.856],["Kolkata","West Bengal",22.572,88.363],["Coimbatore","Tamil Nadu",11.016,76.955],["Madurai","Tamil Nadu",9.925,78.119],["Salem","Tamil Nadu",11.664,78.146],["Tirupur","Tamil Nadu",11.108,77.341],["Nagpur","Maharashtra",21.145,79.088],["Surat","Gujarat",21.170,72.831],["Ahmedabad","Gujarat",23.022,72.571]];
-
+{bg:"#d96c00",t:"Easy EMI Plans",p:"Own your dream bird from ₹2,083/month",a:"🐓"}];
+let i=0,timer,appOpened=false,sel={name:"Pothepalle",lat:19.35,lon:79.48},notis=[];
+try{notis=JSON.parse(localStorage.getItem("hariniNotis")||"[]")}catch(e){}
+let hubs=[["Hyderabad","Telangana",17.385,78.486],["Warangal","Telangana",17.968,79.594],["Karimnagar","Telangana",18.438,79.128],["Guntur","Andhra Pradesh",16.306,80.436],["Vijayawada","Andhra Pradesh",16.506,80.648],["Bangalore","Karnataka",12.971,77.594],["Chennai","Tamil Nadu",13.082,80.27]];
 let products=[
-{name:"abras",price:4000,old:"",seller:"Breeders",city:"Sirpur (t)",state:"Telangana",lat:19.51,lon:79.57},
-{name:"sethuva",price:4000,old:"",seller:"Breeders",city:"Sirpur (t)",state:"Telangana",lat:19.51,lon:79.57},
-{name:"Bhimavaram metta",price:40000,old:"",seller:"Balakrishna",city:"Hyderabad",state:"Telangana",lat:17.385,lon:78.486},
-{name:"Aseel kagar vidikallu (tekara line)",price:6500,old:8000,seller:"kaveti samba",city:"Hyderabad",state:"Telangana",lat:17.385,lon:78.486},
-{name:"Pacha kalla sethuva",price:12000,old:"",seller:"Charan Nallapati",city:"Guntur",state:"Andhra Pradesh",lat:16.306,lon:80.436},
-{name:"Pachakaki Punju",price:10000,old:5500,seller:"Bunty",city:"Guntur",state:"Andhra Pradesh",lat:16.306,lon:80.436}
-];
-
-function dist(a,b,c,d){
-  let R=6371,x=(c-a)*Math.PI/180,y=(d-b)*Math.PI/180;
-  let h=Math.sin(x/2)**2+Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(y/2)**2;
-  return Math.round(2*R*Math.asin(Math.sqrt(h)));
+{name:"abras",price:4000,seller:"Breeders",city:"Sirpur (t)",state:"Telangana",lat:19.51,lon:79.57},
+{name:"sethuva",price:4000,seller:"Breeders",city:"Sirpur (t)",state:"Telangana",lat:19.51,lon:79.57},
+{name:"Bhimavaram metta",price:40000,seller:"Balakrishna",city:"Hyderabad",state:"Telangana",lat:17.385,lon:78.486},
+{name:"Aseel kagar vidikallu",price:6500,seller:"kaveti samba",city:"Hyderabad",state:"Telangana",lat:17.385,lon:78.486},
+{name:"Pacha kalla sethuva",price:12000,seller:"Charan",city:"Guntur",state:"Andhra Pradesh",lat:16.306,lon:80.436},
+{name:"Pachakaki Punju",price:10000,seller:"Bunty",city:"Guntur",state:"Andhra Pradesh",lat:16.306,lon:80.436}];
+function $(id){return document.getElementById(id)}
+function dist(a,b,c,d){let R=6371,x=(c-a)*Math.PI/180,y=(d-b)*Math.PI/180,h=Math.sin(x/2)**2+Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(y/2)**2;return Math.round(2*R*Math.asin(Math.sqrt(h)))}
+function addNoti(icon,title,msg,key){if(notis.some(n=>n.key==key))return;notis.unshift({icon,title,msg,key,time:new Date().toLocaleString("en-IN")});try{localStorage.setItem("hariniNotis",JSON.stringify(notis))}catch(e){}updateBell()}
+function updateBell(){$("bellCount").innerText=notis.length;$("bellCount").style.display=notis.length?"grid":"none"}
+function openNoti(){$("notiBg").style.display="block";$("notiList").innerHTML=notis.length?notis.map(n=>`<div class="noti"><div class="notiIcon">${n.icon}</div><div><b>${n.title}</b><p>${n.msg}</p><small>${n.time}</small></div></div>`).join(""):"<p style='padding:20px'>Notifications levu broh</p>"}
+function closeNoti(){$("notiBg").style.display="none"}
+function clearNotis(){notis=[];try{localStorage.setItem("hariniNotis","[]")}catch(e){}updateBell();openNoti()}
+function checkNotis(){
+let m=new Date().getFullYear()+"-"+(new Date().getMonth()+1);
+addNoti("🎁","Monthly Giveaway Lucky Draw","Ee nela giveaway plan ready! Lucky Draw miss avvakunda participate chey.","giveaway-"+m);
+addNoti("⭐","Ee Nela Plans Gurthu","Subscribe & Save, Easy EMI plans ee nela kuda available.","plans-"+m);
+if(sel.lat==null)return;
+products.forEach(p=>{let km=dist(sel.lat,sel.lon,p.lat,p.lon);if(km<=50)addNoti("🐓","Nee 50 km Lopulo Product!",p.name+" - ₹"+p.price+" - "+p.city+" - "+km+" km","p-"+p.name+p.city)});
 }
-function card(p){
-  let km=selectedLocation.lat==null?"":dist(selectedLocation.lat,selectedLocation.lon,p.lat,p.lon);
-  return `<div class="card"><div class="pic">🐓<span class="dist">➤ ${km} km</span><span class="heart">♡</span></div>
-  <div class="cardBody"><h3>${p.name}</h3><div class="price">₹${p.price.toLocaleString("en-IN")} ${p.old?`<s>₹${p.old.toLocaleString("en-IN")}</s>`:""}</div>
-  <div class="seller">${p.seller}</div><div class="place">📍 ${p.city}, ${p.state} • ~${km} km</div><div class="new">☆ New (0)</div>
-  <div class="cardBtns"><button>💬 Chat</button><button class="buy">Buy Now</button></div></div></div>`;
-}
-function renderProducts(q=""){
-  let list=products.filter(p=>p.name.toLowerCase().includes(q.toLowerCase()));
-  if(selectedLocation.lat!=null)list.sort((a,b)=>dist(selectedLocation.lat,selectedLocation.lon,a.lat,a.lon)-dist(selectedLocation.lat,selectedLocation.lon,b.lat,b.lon));
-  recBox.innerHTML=`<div class="finding"><div class="fc">🐔</div>Finding recommendations...</div>`;
-  nearBox.innerHTML=`<div class="finding">Finding products near ${selectedLocation.name}...</div>`;
-  setTimeout(()=>{
-    recBox.innerHTML=`<div class="grid">${list.slice(0,2).map(card).join("")}</div>`;
-    let exact=list.some(p=>p.city.toLowerCase()==selectedLocation.name.toLowerCase());
-    nearBox.innerHTML=(exact?"":`<div class="notice">📍 <b>No products listed in ${selectedLocation.name}</b><br>Showing available products nearby instead. You can also check back later for new listings in ${selectedLocation.name}.</div>`)
-      +`<div class="grid">${list.map(card).join("")}</div>`;
-  },900);
-}
+$("bellBtn").onclick=openNoti;
+$("notiBg").onclick=e=>{if(e.target.id=="notiBg")closeNoti()};
+function card(p){let km=sel.lat==null?"":dist(sel.lat,sel.lon,p.lat,p.lon);
+return `<div class="card"><div class="pic">🐓<span class="dist">➤ ${km} km</span></div><div class="cardBody"><h3>${p.name}</h3><div class="price">₹${p.price.toLocaleString("en-IN")}</div><div class="seller">${p.seller}</div><div class="place">📍 ${p.city}, ${p.state} • ${km} km</div><div class="cardBtns"><button>💬 Chat</button><button class="buy">Buy Now</button></div></div></div>`}
+function renderProducts(q=""){checkNotis();let list=products.filter(p=>p.name.toLowerCase().includes(q.toLowerCase()));
+if(sel.lat!=null)list.sort((a,b)=>dist(sel.lat,sel.lon,a.lat,a.lon)-dist(sel.lat,sel.lon,b.lat,b.lon));
+$("recBox").innerHTML=`<div class="grid">${list.slice(0,2).map(card).join("")}</div>`;
+$("nearBox").innerHTML=`<div class="grid">${list.map(card).join("")}</div>`}
 function tab(el){document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("on"));el.classList.add("on")}
+function show(n){i=(n+slides.length)%slides.length;let s=slides[i];$("banner").style.background=s.bg;
+$("banner").innerHTML=`<small>Featured</small><h2>${s.t}</h2><p>${s.p}</p><button class="browse">Browse Now</button><div class="art">${s.a}</div>`;
+$("dots").innerHTML=slides.map((_,k)=>`<i onclick="go(${k})" class="${k==i?'on':''}"></i>`).join("")}
+function go(n){show(n);clearInterval(timer);timer=setInterval(()=>show(i+1),3000)}
+function openApp(){appOpened=true;$("splash").style.display="none";$("app").style.display="block";show(0);timer=setInterval(()=>show(i+1),3000);renderProducts()}
+function openSheet(){$("sheetBg").style.display="block";showHubs()}
+function closeSheet(){$("sheetBg").style.display="none"}
+function showHubs(){$("locList").innerHTML=
+`<div class="row" onclick="trackGPS()"><div class="circle">◎</div><div><b>Use Current Location</b><p>GPS tho nee ooru telusuko</p></div></div>
+<div class="row" onclick="selectPlace('All India',null,null)"><div class="circle">🌐</div><div><b>Show All of India</b><p>Anni products chudu</p></div></div>`+
+hubs.map(h=>`<div class="row" onclick="selectPlace('${h[0]}',${h[2]},${h[3]})"><div class="circle">📍</div><div><b>${h[0]}</b><p>${h[1]}</p></div></div>`).join("")}
+function setLoc(name,lat,lon){sel={name,lat,lon};$("locBtn").innerText="📍 "+name+" ⌄";$("nearTitle").innerText="Products Near "+name;$("nearSub").innerText="Available in & around "+name;checkNotis()}
+function selectPlace(name,lat,lon){setLoc(name,lat,lon);closeSheet();if(appOpened)renderProducts()}
+let st;function searchPlace(q){clearTimeout(st);if(q.length<3){showHubs();return}
+st=setTimeout(async()=>{let r=await fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=in&addressdetails=1&limit=8&q="+encodeURIComponent(q));let d=await r.json();
+$("locList").innerHTML=d.map(x=>{let a=x.address||{},n=a.village||a.town||a.city||x.name;return `<div class="row" onclick="selectPlace('${n.replace(/'/g,"")}',${x.lat},${x.lon})"><div class="circle">📍</div><div><b>${n}</b><p>${a.state||"India"}</p></div></div>`}).join("")},500)}
+async function gotGPS(p){let lat=p.coords.latitude,lon=p.coords.longitude;
+try{let r=await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}`);let d=await r.json(),a=d.address||{};setLoc(a.village||a.town||a.city||"Current Location",lat,lon)}catch(e){setLoc("Current Location",lat,lon)}
+closeSheet();if(appOpened)renderProducts()}
+function trackGPS(){navigator.geolocation.getCurrentPosition(gotGPS,()=>alert("Location ON chesi Allow nokku broh 📍"),{enableHighAccuracy:true,timeout:8000})}
+window.onload=()=>{updateBell();
+setTimeout(()=>{$("chicken").style.left="92%";$("loadFill").style.width="100%"},50);
+setTimeout(()=>{$("loadBox").style.display="none";$("startBtn").style.display="block"},2200);
+if(navigator.geolocation)navigator.geolocation.getCurrentPosition(gotGPS,()=>{},{timeout:3000})};
+</script><style>
+#page{display:none;position:fixed;inset:0;background:#f8f9fb;z-index:80;overflow:auto;padding:16px 16px 90px}
+.pHead{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.back{width:44px;height:44px;border-radius:14px;border:1px solid #e2e8f0;background:#fff;font-size:20px}
+.pHead h2{font-size:20px}
+.chips{display:flex;gap:8px;margin:12px 0;overflow:auto}
+.chips button{border:0;border-radius:14px;padding:13px 18px;background:#eef2f7;font-weight:bold;white-space:nowrap}
+.chips button.on{background:#111827;color:#fff}
+.chips button.blue{background:#2563eb;color:#fff}
+.sellerRow{display:flex;gap:10px;overflow:auto;margin:12px 0}
+.seller{min-width:118px;background:#fff;border-radius:16px;padding:14px;text-align:center}
+.seller div{width:52px;height:52px;margin:auto;border-radius:14px;background:#eff6ff;display:grid;place-items:center;font-weight:bold;color:#2563eb}
+.seller p{font-size:12px;color:#64748b;margin-top:5px}
+.planTabs{display:flex;background:#eef2f7;border-radius:16px;padding:4px;margin:14px 0}
+.planTabs button{flex:1;border:0;background:none;padding:13px 4px;border-radius:13px;font-weight:bold;color:#64748b}
+.planTabs button.on{background:#111827;color:#fff}
+.planCard{background:#fff;border:2px solid #111827;border-radius:22px;padding:22px}
+.planCard h1{font-size:42px}.planCard li{list-style:none;padding:13px 0;border-bottom:1px solid #f1f5f9}
+.bigBtn{width:100%;border:0;border-radius:16px;background:#111827;color:#fff;padding:18px;font-size:16px;font-weight:bold;margin-top:16px}
+.greenBtn{background:#079447}
+.darkCard{background:#0f172a;color:#fff;border-radius:20px;padding:22px;margin:14px 0}
+.whiteCard{background:#fff;border-radius:18px;padding:18px;margin:14px 0}
+.line{display:flex;justify-content:space-between;padding:10px 0}
+.sellerCard{background:#fff;border-radius:18px;padding:16px}
+.gpsTag{background:#2563eb;color:#fff;font-size:11px;padding:4px 8px;border-radius:7px}
+.viewBtn{width:100%;border:0;background:#111827;color:#fff;border-radius:12px;padding:13px;font-weight:bold;margin-top:12px}
+</style>
+<div id="page"></div>
+<script>
+let plan={m:1,p:200};
+let sellers=[["Sai kiran","Krishna, Andhra Pradesh"],["Balu B","Reddigudem, Andhra Pradesh"],["Chinna","Location not available"],["Rider shareef","Location not available"],["Charan bezawada","Vijayawada"],["Vallabhani vinay","Mangalagiri"]];
+function openPage(html){let p=document.getElementById("page");p.innerHTML=html;p.style.display="block";p.scrollTop=0}
+function closePage(){document.getElementById("page").style.display="none"}
+function head(t){return `<div class="pHead"><button class="back" onclick="closePage()">‹</button><h2>${t}</h2></div>`}
 
-function show(n){
-  i=(n+slides.length)%slides.length;let s=slides[i];
-  banner.style.background=s.bg;
-  banner.innerHTML=`<small>Featured</small><h2>${s.t}</h2><p>${s.p}</p><button class="browse">Browse Now</button><div class="art">${s.a}</div>`;
-  dots.innerHTML=slides.map((_,k)=>`<i onclick="go(${k})" class="${k==i?'on':''}"></i>`).join("");
-}
-function auto(){clearInterval(timer);timer=setInterval(()=>show(i+1),3000)}
-function go(n){show(n);auto()}
-banner.ontouchstart=e=>startX=e.touches[0].clientX;
-banner.ontouchend=e=>{let d=e.changedTouches[0].clientX-startX;if(d<-40)go(i+1);if(d>40)go(i-1)};
-
-function showLoading(){
-  gpsPop.style.display="none";loadBox.style.display="block";startBtn.style.display="none";
-  chicken.style.left="0";loadFill.style.width="0";
-  setTimeout(()=>{chicken.style.left="92%";loadFill.style.width="100%"},50);
-  setTimeout(()=>{loadBox.style.display="none";startBtn.style.display="block"},2200);
-}
-function noThanks(){clearInterval(gpsTimer);decided=true;showLoading()}
-function openApp(){appOpened=true;splash.style.display="none";app.style.display="block";show(0);auto();renderProducts()}
-function openSheet(){sheetBg.style.display="block";locInput.value="";showHubs()}
-function closeSheet(){sheetBg.style.display="none"}
-
-function showHubs(spinning){
-  locList.innerHTML=`
-  <div class="row" onclick="trackGPS()"><div class="circle">${spinning?'<div class="spin"></div>':'◎'}</div><div><b>Use Current Location</b><p>${spinning?'GPS ON chey, track chesthunna...':'Detect city using GPS coordinates'}</p></div></div>
-  <div class="row" onclick="selectPlace('All India',null,null)"><div class="circle green">🌐</div><div><b>Show All of India</b><p>Clear filters to view all products</p></div></div>
-  <p class="hubs">MAJOR POULTRY HUBS</p>`+
-  hubs.map(h=>{
-    let sel=selectedLocation.name==h[0];
-    return `<div class="row ${sel?'sel':''}" onclick="selectPlace('${h[0]}',${h[2]},${h[3]})"><div class="pin">📍</div><div><b>${h[0]}</b><p>${h[1]}</p></div>${sel?'<div class="tick">✓</div>':''}</div>`;
-  }).join("");
-}
-function setLocation(name,lat,lon){
-  selectedLocation={name,lat,lon};
-  locBtn.innerText="📍 "+name+" ⌄";
-  nearTitle.innerText="Products Near "+name;
-  nearSub.innerText="Available in & around "+name;
-}
-function selectPlace(name,lat,lon){
-  clearInterval(gpsTimer);
-  setLocation(name,lat,lon);
-  closeSheet();
-  if(appOpened)renderProducts();
-}
-let searchTimer;
-function searchPlace(q){
-  clearTimeout(searchTimer);
-  if(q.trim().length<3){showHubs();return}
-  locList.innerHTML="<p style='padding:20px'>Searching...</p>";
-  searchTimer=setTimeout(async()=>{
-    let r=await fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=in&addressdetails=1&limit=10&q="+encodeURIComponent(q));
-    let d=await r.json();
-    locList.innerHTML=d.length?d.map(x=>{
-      let a=x.address||{},name=a.village||a.town||a.city||a.suburb||x.name,state=a.state||"India";
-      return `<div class="row" onclick="selectPlace('${name.replace(/'/g,"")}',${x.lat},${x.lon})"><div class="pin">📍</div><div><b>${name}</b><p>${state}</p></div></div>`;
-    }).join(""):"<p style='padding:20px'>Location dorakaledhu</p>";
-  },500);
+function openRoosters(tab){
+ tab=tab||"products";
+ let top=head("Premium Roosters")+`
+ <div class="chips"><button class="blue">${tab=="sellers"?"Nearest First":"Relevance"} ☰</button>
+ <button class="${tab=="products"?"on":""}" onclick="openRoosters('products')">Products</button>
+ <button class="${tab=="sellers"?"on":""}" onclick="openRoosters('sellers')">Sellers (50)</button></div>`;
+ if(tab=="sellers"){
+  openPage(top+`<b>Showing 50 sellers</b><div class="grid">`+
+  sellers.map(s=>`<div class="sellerCard"><span class="gpsTag">📍 GPS</span><h3 style="margin-top:12px">${s[0][0]} &nbsp;${s[0]}</h3>
+  <p class="sub">Joined 2026<br>📍 ${s[1]} ☆ New (0)</p>
+  <div class="line"><span>Products Listed:</span><b>0</b></div>
+  <div class="line"><span>Products Sold:</span><b>0</b></div>
+  <button class="viewBtn">View Farm</button></div>`).join("")+`</div>`);
+ }else{
+  openPage(top+`<b>Showing 50 roosters</b>
+  <h3 style="margin-top:18px">Nearby Sellers</h3><p class="sub">Based on your location</p>
+  <div class="sellerRow">${sellers.map(s=>`<div class="seller"><div>${s[0][0]}</div><b>${s[0]}</b><p>☆ New (0)<br>📍 ${s[1]}</p></div>`).join("")}</div>
+  <div class="notice">📍 <b>No products listed in ${sel.name}</b><br>Showing available products nearby in ascending order of distance:</div>
+  <h3>All Products & Listings</h3>
+  <div class="grid">${products.map(card).join("")}</div>`);
+ }
 }
 
-async function gotGPS(p){
-  if(decided&&!appOpened&&gpsPop.style.display!="block")return;
-  decided=true;
-  clearInterval(gpsTimer);
-  gpsPop.style.display="none";
-  let lat=p.coords.latitude,lon=p.coords.longitude;
-  try{
-    let r=await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}`);
-    let d=await r.json(),a=d.address||{};
-    setLocation(a.village||a.town||a.city||a.suburb||a.county||"Current Location",lat,lon);
-  }catch(e){setLocation("Current Location",lat,lon)}
-  closeSheet();
-  if(appOpened)renderProducts();else showLoading();
+function openPremium(m,p){
+ plan={m:m||1,p:p||200};
+ openPage(`<div style="background:#0f172a;color:#fff;margin:-16px -16px 0;padding:18px">
+ <div class="pHead"><button class="back" onclick="closePage()">‹</button><div><h2>HARINI Premium</h2><p style="opacity:.8;font-size:13px">Unlock expert knowledge for your flock</p></div></div>
+ <div class="chips"><button>💰 1% Coin Reward</button><button>🪙 Daily Coins</button><button>🏅 Member Badge</button></div></div>
+ <div class="planTabs">
+ ${[[1,200],[3,600],[6,1200],[12,2400]].map(x=>`<button class="${plan.m==x[0]?"on":""}" onclick="openPremium(${x[0]},${x[1]})">${x[0]} Month${x[0]>1?"s":""}</button>`).join("")}
+ </div>
+ <div class="planCard"><h1>₹${plan.p} <small style="font-size:16px;color:#64748b">/ ${plan.m} Month</small></h1>
+ <p class="sub">₹${plan.p} for ${plan.m} month${plan.m>1?"s":""}</p>
+ <ul>
+ <li>✔ <b>1% Coin Cashback on Marketplace Orders</b></li>
+ <li>✔ <b>Daily Coins in Coins Wallet</b></li>
+ <li>✔ <b>Eligible for Free Giveaways</b></li>
+ <li>✔ <b>Gold 'Member of HARINI' VIP Badge</b></li>
+ <li>✔ <b>Disease & Medication Care Library</b></li>
+ <li>✔ <b>First Priority Account Status</b></li>
+ </ul></div>
+ <button class="bigBtn" onclick="openOrder()">Subscribe — ₹${plan.p}<br><small>₹${plan.p} for ${plan.m} month${plan.m>1?"s":""}</small></button>`);
 }
-function gpsError(err){
-  if(decided)return;
-  decided=true;
-  loadBox.style.display="none";startBtn.style.display="none";
-  gpsPop.style.display="block";
-  gpsWait.style.display="block";
-  gpsWait.innerText=err.code==1
-    ? "⚠️ Browser lo Location permission Block aindhi broh. Paina ⋮ nokki Site settings → Location → Allow chey."
-    : "📍 Painunchi swipe chesi Location ON chey broh, automatic ga track chestha...";
+function openOrder(){
+ openPage(head("Order Summary")+`<p class="sub">Step 2 of 4</p>
+ <div class="darkCard"><small>SELECTED PLAN</small><div class="line"><h2>PREMIUM</h2><h2>₹${plan.p}</h2></div>
+ <p>${plan.m} Month • Renews in ${plan.m} Month</p></div>
+ <div class="whiteCard"><h3>Price Breakdown</h3>
+ <div class="line"><span>Base Price</span><b>₹${plan.p}</b></div>
+ <div class="line"><span>Subtotal</span><b>₹${plan.p}.00</b></div>
+ <div class="line"><span>Platform Fee</span><b>₹0</b></div>
+ <div class="line"><b>Grand Total</b><b style="color:#2563eb">₹${plan.p}</b></div></div>
+ <div class="whiteCard">☑ I agree to the <b style="color:#2563eb">Terms of Service</b> and <b style="color:#2563eb">Privacy Policy</b>.<br><small>Subscription auto-renews unless cancelled.</small></div>
+ <button class="bigBtn" onclick="openPayment()">Continue</button>`);
 }
-function tryGPS(){
-  decided=false;
-  navigator.geolocation.getCurrentPosition(gotGPS,err=>{
-    decided=false;gpsError(err);
-  },{enableHighAccuracy:true,timeout:8000,maximumAge:0});
+function openPayment(){
+ openPage(head("Complete Payment")+`<p class="sub">Step 3 of 4 — Payment</p>
+ <div class="darkCard"><small>⭐ HARINI PREMIUM</small><h2 style="margin:10px 0">PREMIUM</h2>
+ <p>Total Payable</p><h1>₹${plan.p}</h1><p>Auto-pay every month • cancel anytime</p></div>
+ <h3>WHAT'S INCLUDED</h3>
+ <div class="whiteCard">
+ <p>🛡️ Bank-grade SSL encryption</p><br><p>⚡ Instant activation after payment</p><br>
+ <p>↩️ Cancel anytime, no hidden fees</p><br><p>🎧 24/7 priority support included</p></div>
+ <button class="bigBtn greenBtn" onclick="alert('Razorpay connect chesaka ikkada payment open avuthundhi broh 💳')">🔒 Pay ₹${plan.p} & Turn On Auto-pay</button>
+ <p style="text-align:center;margin-top:12px" class="sub">100% Secure • Powered by Razorpay India</p>`);
 }
-function turnOn(){
-  turnBtn.innerText="Tracking...";
-  tryGPS();
-  clearInterval(gpsTimer);
-  gpsTimer=setInterval(tryGPS,5000);
+
+function openEMI(){
+ openPage(head("EMI Dashboard")+`
+ <div class="whiteCard"><div class="line"><div><b>🐓 savings plan</b><p class="sub">Save and get your selected bird after full completion</p></div><b style="color:#2563eb">₹25,000</b></div></div>
+ <div class="whiteCard" style="text-align:center;background:#ecfeff">
+ <div style="font-size:54px">✅</div><h2>Slots Open</h2>
+ <p style="color:#2563eb">sankranti 2028 • collection oct - dec 2027</p>
+ <div class="darkCard"><div class="line"><span>👥 14 members joined</span><span>Of 500 Users</span></div><b>486 Slots Left</b></div></div>
+ <div class="whiteCard"><div class="line"><span>🛡️ Secure<br><small>RBI compliant</small></span><span>⚡ Instant<br><small>Instant approval</small></span><span>⊘ Zero Cost<br><small>No hidden fees</small></span></div></div>
+ <button class="bigBtn" onclick="openSavings()">Get Started</button>`);
 }
-function trackGPS(){
-  showHubs(true);
-  tryGPS();
-  clearInterval(gpsTimer);
-  gpsTimer=setInterval(tryGPS,5000);
+function openSavings(){
+ openPage(head("Bird Savings Plans")+`<h3>Choose Your Plan</h3>
+ <div class="notice">You are joining sankranti 2028 (collection oct - dec 2027)</div>
+ <p>savings plan (Total: ₹25000)</p>
+ <div class="whiteCard" style="border:2px solid #2563eb"><div class="line">
+ <div><h3 style="color:#2563eb">◉ ₹2,500/month</h3><p style="color:green">0% Interest</p><p class="sub">Total ₹25,000</p></div>
+ <b style="background:#2563eb;color:#fff;padding:14px;border-radius:12px">10<br>MOS</b></div></div>
+ <div class="whiteCard"><h3>Payment Breakdown — 10-Month Plan</h3>
+ <div class="line"><span>Plan Amount</span><b>₹25,000</b></div>
+ <div class="line"><span>Interest (0%)</span><b style="color:green">₹0 (0%)</b></div>
+ <div class="line"><span>Processing Fee</span><b>₹0</b></div>
+ <div class="line"><b>Total Payable</b><b>₹25,000</b></div>
+ <div class="line"><span>Monthly EMI</span><b style="color:#2563eb">₹2,500</b></div></div>
+ <div class="whiteCard"><b>Have a promo code?</b><div class="locSearch"><input placeholder="Enter code"></div></div>
+ <button class="bigBtn" onclick="alert('Slot booking payment connect cheyyali broh')">Book a Slot ₹500</button>
+ <button class="bigBtn" onclick="alert('Join payment connect cheyyali broh')">Join Now ₹2,500</button>`);
 }
-window.onload=()=>{
-  loadBox.style.display="block";startBtn.style.display="none";
-  chicken.style.left="0";loadFill.style.width="0";
-  setTimeout(()=>{chicken.style.left="92%";loadFill.style.width="100%"},50);
-  navigator.geolocation.getCurrentPosition(gotGPS,gpsError,{enableHighAccuracy:true,timeout:3000,maximumAge:0});
+
+document.addEventListener("click",function(e){
+ if(e.target.classList.contains("browse")){
+  if(i==0)openRoosters();
+  else if(i==1)openPremium();
+  else if(i==2)openPremium();
+  else openEMI();
+ }
+});
+</script><style>
+.detailImg{height:320px;background:linear-gradient(135deg,#99f6e4,#fef3c7);display:grid;place-items:center;font-size:140px;position:relative;margin:-16px -16px 16px}
+.tapImg{position:absolute;bottom:14px;background:#111827;color:#fff;border:0;border-radius:20px;padding:9px 18px}
+.tagRow{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.tagRow span{border:1px solid #e2e8f0;background:#fff;border-radius:25px;padding:10px 14px;font-size:13px}
+.dTabs{display:flex;background:#f1f5f9;border-radius:16px;padding:4px;margin:16px 0}.dTabs button{flex:1;border:0;background:none;padding:14px 4px;border-radius:13px;color:#64748b}.dTabs button.on{background:#fff;font-weight:bold;color:#111}
+.spec{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:6px 16px}.spec .line{border-bottom:1px solid #f1f5f9}
+.pickup{background:#fffbeb;border:1px solid #fde68a;border-radius:16px;padding:16px;margin:16px 0;line-height:1.5}
+.actionRow{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:16px 0;margin:16px 0}.actionRow div{font-size:25px}.actionRow p{font-size:13px}
+.fixedBtns{position:fixed;left:14px;right:14px;bottom:14px;display:flex;gap:12px;z-index:90}.fixedBtns button{flex:1;border:0;border-radius:16px;background:#0f172a;color:#fff;padding:18px;font-weight:bold}
+.chatBox{min-height:50vh;display:grid;place-items:center;text-align:center;color:#64748b}
+.msg{background:#2563eb;color:#fff;padding:12px 16px;border-radius:18px 18px 4px 18px;margin:10px 0 10px auto;width:fit-content;max-width:80%}
+.chatInput{position:fixed;left:12px;right:12px;bottom:14px;display:flex;gap:10px;z-index:90}.chatInput input{flex:1;border:0;background:#f1f5f9;border-radius:30px;padding:16px;font-size:16px}.chatInput button{width:54px;border:0;border-radius:50%;background:#2563eb;color:#fff;font-size:20px}
+.steps{display:flex;justify-content:space-between;text-align:center;margin:20px 0;color:#64748b;font-size:13px}.steps b{display:grid;place-items:center;width:34px;height:34px;margin:auto;border-radius:50%;background:#e2e8f0}.steps .on{color:#2563eb}.steps .on b{background:#2563eb;color:#fff}
+.addrBtn{width:100%;border:1px dashed #93c5fd;background:#fff;border-radius:16px;padding:18px;color:#2563eb;font-weight:bold;margin:12px 0}
+.form input{width:100%;border:1px solid #e2e8f0;border-radius:14px;padding:16px;margin:7px 0 14px;font-size:16px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vendorCard{background:#fff;border-radius:18px;padding:16px;margin:14px 0;box-shadow:0 2px 10px #0001}.vendorTop{text-align:center;font-size:28px;color:#063a8a;font-weight:bold;padding:12px}
+.avatar{width:46px;height:46px;border-radius:50%;background:#159947;color:#fff;display:grid;place-items:center;font-weight:bold;flex-shrink:0}
+.stats{display:flex;gap:10px;margin:12px 0}.stats div{flex:1;background:#f8fafc;border-radius:12px;padding:12px}
+.viewRow{display:flex;gap:10px}.viewRow button:first-child{flex:1;border:0;background:#0f172a;color:#fff;border-radius:14px;padding:15px;font-weight:bold}.viewRow button:last-child{width:56px;border:1px solid #e2e8f0;background:#fff;border-radius:14px;font-size:20px}
+.storeCats{display:flex;gap:16px;overflow:auto;margin:16px 0;text-align:center}.storeCats div{min-width:72px}.storeCats span{display:grid;place-items:center;width:68px;height:68px;margin:auto;border-radius:50%;background:#eff6ff;font-size:28px}.storeCats div.on span{border:3px solid #065f46}
+.storeBanner{background:#065f46;color:#fff;border-radius:20px;padding:22px;margin:14px 0}.storeBanner button{background:#fff;border:0;border-radius:12px;padding:12px 20px;font-weight:bold;margin-top:14px}
+.qty{display:flex;align-items:center;justify-content:space-between;border:1px solid #e2e8f0;border-radius:12px}.qty button{border:0;background:#fff;padding:11px 16px;font-size:18px}
+.cartBadge{background:#2563eb;color:#fff;border-radius:50%;font-size:11px;padding:2px 6px;vertical-align:top}
+.empty{text-align:center;color:#64748b;padding:55px 0}
+</style>
+<script>
+/* EMI 2083 badulu 1599 */
+slides[3].p="Own your dream bird from ₹1,599/month";
+let cur=products[0],cart={},savedAddress="",following=false,storeCat="All";
+let vendorList=[["Sai kiran","Krishna, Andhra Pradesh"],["Balu B","Reddigudem, Andhra Pradesh"],["Abhishek","NA, Andhra Pradesh"],["Chinna","Location not available"],["Rider shareef","Location not available"],["Charan bezawada","Vijayawada, Andhra Pradesh"],["Bunny","Pedamatlapudi, Andhra Pradesh"]];
+let storeItems=[
+["Aluminium mugs (Medium size)",100,110,"🥛",65],["Aluminium mugs (Large size)",110,120,"🥛",81],
+["Feeder (8 kg)",370,"","🔴",40],["Feeder (2.5 kg)",230,"","🔴",55],
+["Feeder (0.5 kg)",230,"","⚪",60],["Feeder plate",120,150,"🟡",70],
+["Kodi thadu (Small bullet)",150,"","🧵",90],["Kodi thadu (Big bullet)",200,"","🧵",0],
+["Kodi thadu (Thivan)",130,140,"🧵",75],["Rain cover (Full rain cover)",430,450,"🔵",30],
+["Rain cover (Half rain cover)",330,350,"🔵",35],["Rain cover (Full cover + net)",430,450,"🔵",25]
+].map(x=>({name:x[0],price:x[1],old:x[2],icon:x[3],stock:x[4]}));
+
+/* VIDEO 1: Product details */
+function openProduct(p,tab){
+ cur=p;tab=tab||"about";let body="";
+ if(tab=="about")body=`<p>2 times winner 🏆<br>10k and 20k</p><p style="color:#2563eb;margin:12px 0">Show More ⌄</p>
+ <h3>Specifications</h3><div class="spec">
+ <div class="line"><span>Breed Type</span><b>Bhimavaram</b></div><div class="line"><span>Age</span><b>14 Months</b></div>
+ <div class="line"><span>Weight</span><b>3.5 Kg</b></div><div class="line"><span>Colour</span><b>${p.name}</b></div>
+ <div class="line"><span>Vaccination</span><b style="color:#d97706">Not specified</b></div>
+ <div class="line"><span>Delivery Option</span><b style="color:red">Self Pickup Only (No Delivery)</b></div>
+ <div class="line"><span>Farm Location</span><b>${p.city}, ${p.state}</b></div>
+ <div class="line"><span>Farm / Seller</span><b>${p.seller}</b></div></div>
+ <div class="pickup"><b>🏠 Self Pickup Only</b> <span style="background:#fee2e2;color:red;padding:4px 8px;border-radius:8px">No Delivery</span>
+ <p style="margin-top:10px">This product is not eligible for delivery. You will need to pick up the order directly from the seller's farm. The seller's exact farm location & contact number will be provided immediately after booking / payment.</p></div>`;
+ if(tab=="seller")body=`<div class="whiteCard" onclick="openFarm(cur.seller,cur.city+', '+cur.state)" style="display:flex;gap:14px;align-items:center">
+ <div class="avatar">${p.seller[0].toUpperCase()}</div><div><b>${p.seller}</b><p class="sub">Location: ${p.city}, ${p.state}</p></div><span style="margin-left:auto">›</span></div>`;
+ if(tab=="reviews")body=`<div class="whiteCard" style="text-align:center"><h1>0.0</h1><p style="color:#f59e0b;font-size:22px">☆☆☆☆☆</p><p class="sub">0 reviews</p></div>
+ <h3>Customer Reviews (0)</h3><div class="whiteCard" style="text-align:center;color:#64748b">No reviews yet. Be the first to review this product!</div>`;
+ openPage(`<div class="pHead"><button class="back" onclick="closePage()">←</button><h2 style="margin:auto">${p.seller} 👤</h2><span style="font-size:22px">⚑</span></div>
+ <div class="detailImg">🐓<button class="tapImg">Tap Image</button></div>
+ <h2>${p.name} <span style="background:#eff6ff;color:#2563eb;font-size:13px;padding:6px 10px;border-radius:10px">Bhimavaram</span></h2>
+ <h2 style="color:#2563eb;margin-top:8px">₹${p.price.toLocaleString("en-IN")} <s style="color:#94a3b8;font-size:15px">₹7,599</s></h2>
+ <div class="tagRow"><span>Breed <b>Bhimavaram</b></span><span>Age <b>14 Months</b></span><span>Weight <b>3.5 Kg</b></span>
+ <span>Vaccination <b style="color:green">Not specified</b></span><span style="background:#fef9c3">🏠 Delivery <b style="color:red">Self Pickup</b></span></div>
+ <div class="dTabs"><button class="${tab=="about"?"on":""}" onclick="openProduct(cur,'about')">About</button>
+ <button class="${tab=="seller"?"on":""}" onclick="openProduct(cur,'seller')">Seller Details</button>
+ <button class="${tab=="reviews"?"on":""}" onclick="openProduct(cur,'reviews')">Reviews (0)</button></div>${body}
+ <div class="actionRow"><div onclick="this.innerHTML='❤️<p>Like</p>'">♡<p>Like</p></div>
+ <div onclick="alert('Share link copy aindhi broh')">↗<p>Share</p></div>
+ <div onclick="alert('Report pampamu broh')">🛡️<p>Report</p></div>
+ <div onclick="openChat()">💬<p>Chat</p></div></div><div style="height:80px"></div>
+ <div class="fixedBtns"><button onclick="openChat()">💬 Chat with Seller</button><button onclick="openCheckout()">Buy Now</button></div>`);
+}
+function openFarm(name,loc){
+ let mine=products.filter(p=>p.seller==name);
+ openPage(`<div style="background:#0f172a;color:#fff;margin:-16px -16px 0;padding:18px">
+ <button class="back" onclick="closePage()">‹</button>
+ <div style="display:flex;gap:16px;align-items:center;margin-top:18px">
+ <div class="avatar" style="width:70px;height:70px;font-size:28px;background:#334155">${name[0]}</div>
+ <div><h2>${name}</h2><p>${loc}</p><p style="opacity:.7">Joined 30-Dec-2026</p></div></div>
+ <div class="chips"><button>📦 ${mine.length} Products</button><button id="followers">👥 ${following?1:0} Followers</button></div></div>
+ <div style="display:flex;gap:12px;margin:16px 0">
+ <button class="bigBtn" id="followBtn" style="margin:0;${following?"":"background:#fff;color:#111;border:1px solid #e2e8f0"}" onclick="followVendor()">${following?"Following":"Follow"}</button>
+ <button class="bigBtn" style="background:#fff;color:#111;border:1px solid #e2e8f0;margin:0" onclick="cur={name:'Chat',price:0,seller:'${name}',city:'${loc}',state:''};openChat()">Chat</button></div>
+ <h3>Available Products (${mine.length})</h3>
+ ${mine.length?`<div class="grid">${mine.map(card).join("")}</div>`:`<div class="empty"><div style="font-size:50px">🏪</div>No products available yet from this seller.</div>`}
+ <h3>About Farm & Seller</h3><div class="whiteCard">${name} is a verified poultry farm based in ${loc}. Specializing in healthy, champion-line breeds raised in natural environments with proper veterinary care.</div>
+ <h3>Customer Reviews (0)</h3><div class="whiteCard" style="text-align:center;color:#64748b">☆<br><b>No Reviews Yet</b><br>Be the first customer to purchase and review this vendor's products!</div>`);
+}
+function followVendor(){
+ following=!following;let b=document.getElementById("followBtn");
+ b.innerText=following?"Following":"Follow";
+ b.style.background=following?"#0f172a":"#fff";b.style.color=following?"#fff":"#111";
+ document.getElementById("followers").innerText="👥 "+(following?1:0)+" Followers";
+}
+function openChat(){
+ let p=cur;
+ openPage(`<div class="pHead"><button class="back" onclick="closePage()">‹</button>
+ <div class="avatar">${p.seller[0].toUpperCase()}</div>
+ <div><b>${p.seller} ✔️</b><p class="sub">📍 ${p.city} ${p.state} • 104h ago</p></div>
+ <span style="margin-left:auto;font-size:22px">📞 ⋮</span></div>
+ ${p.price?`<div class="line"><div><small>CHATTING ABOUT</small><br><b>${p.name}</b></div>
+ <div><b style="color:#2563eb">₹${p.price.toLocaleString("en-IN")}</b>
+ <button style="background:#2563eb;color:#fff;border:0;border-radius:20px;padding:10px 16px;font-weight:bold" onclick="openCheckout()">⚡ Buy Now</button></div></div>`:""}
+ <div id="msgs"><div class="chatBox" id="emptyChat"><div><div style="font-size:54px">💬</div>
+ <p>No messages yet. Send a message to start the conversation!</p></div></div></div>
+ <div class="chatInput"><input id="chatText" placeholder="Type a message..."><button onclick="sendMsg()">➤</button></div>`);
+}
+function sendMsg(){
+ let t=document.getElementById("chatText"),v=t.value.trim();if(!v)return;
+ let e=document.getElementById("emptyChat");if(e)e.remove();
+ document.getElementById("msgs").innerHTML+=`<div class="msg">${v}</div>`;t.value="";
+}
+function openCheckout(){
+ openPage(`<div class="pHead"><button class="back" onclick="closePage()">‹</button><h2>Checkout</h2>
+ <span style="background:#eff6ff;color:#2563eb;padding:8px 12px;border-radius:20px">📍 ${sel.name} ⌄</span></div>
+ <div class="steps"><div class="on"><b>1</b>Address</div><div><b>2</b>Payment</div><div><b>3</b>Review</div><div><b>4</b>Confirm</div></div>
+ <div class="whiteCard" onclick="trackGPS()"><b style="color:#2563eb">➤ Use Current Location</b><p class="sub">Auto-fill delivery address using GPS</p></div>
+ <button class="addrBtn" onclick="openAddress()">+ Add New Address Manually</button>
+ <h3>Select Delivery Address</h3><div id="savedAddr">
+ ${savedAddress?`<div class="whiteCard" style="border:2px solid #2563eb"><b>🏠 Home</b><p style="margin-top:8px;line-height:1.5">${savedAddress}</p></div>`
+ :`<div class="whiteCard" style="text-align:center;color:#64748b"><div style="font-size:36px">📍</div>No saved addresses found. Please use current location or add a new delivery address above.</div>`}
+ </div><div style="height:80px"></div>
+ <div class="fixedBtns"><button onclick="deliverHere()">Deliver to this Address &nbsp;›</button></div>`);
+}
+function openAddress(){
+ openPage(`<div class="pHead"><h2>Add Address</h2><button class="back" style="margin-left:auto" onclick="openCheckout()">✕</button></div>
+ <button class="addrBtn" onclick="trackGPS()">◎ Auto-fill with Current Location</button>
+ <div class="form"><label><b>Full Name *</b></label><input id="aName" placeholder="Nee peru">
+ <label><b>Mobile Number *</b></label><input id="aMobile" type="tel" maxlength="10" placeholder="10 digits">
+ <div class="two"><div><label><b>City *</b></label><input id="aCity" value="${sel.name}"></div>
+ <div><label><b>State *</b></label><input id="aState" value="Telangana"></div></div>
+ <label><b>Address Line 1 *</b></label><input id="aLine1" placeholder="Road / Street">
+ <label><b>Address Line 2</b></label><input id="aLine2" placeholder="Village / Area">
+ <label><b>Pincode *</b></label><input id="aPin" maxlength="6" placeholder="6 digits">
+ <label><b>Address Type</b></label><div class="chips"><button class="blue">Home</button><button>Farm</button></div></div>
+ <button class="bigBtn" onclick="saveAddress()">Save Address</button>`);
+}
+function saveAddress(){
+ let n=aName.value,m=aMobile.value;
+ if(!n||m.length<10){alert("Peru, 10 digit mobile number petti broh");return}
+ savedAddress=n+" • "+m+"<br>"+aLine1.value+", "+aCity.value+", "+aState.value+" - "+aPin.value;
+ openCheckout();
+}
+function deliverHere(){
+ if(!savedAddress){alert("⚠️ Selection Required\nPlease select or add a delivery address.");return}
+ alert("Address select aindhi broh ✅\nNext Payment page ki veldham");
+}
+
+/* VIDEO 2: Vendors + Store */
+function showVendors(){
+ document.querySelectorAll(".sec").forEach(s=>s.style.display="none");
+ let old=document.getElementById("vendorBox");if(old)old.remove();
+ let box=document.createElement("div");box.id="vendorBox";box.style.padding="0 16px";
+ box.innerHTML=vendorList.map(v=>`<div class="vendorCard"><span class="gpsTag">📍 GPS</span>
+ <div class="vendorTop">🦅 HARINI FARMS</div>
+ <div style="display:flex;gap:12px;align-items:center"><div class="avatar">${v[0][0]}</div>
+ <div><b>${v[0]}</b><p class="sub">Joined 30/12/2026</p></div></div>
+ <p class="sub" style="margin-top:10px">📍 ${v[1]} <span style="float:right">☆ New(0)</span></p>
+ <div class="stats"><div>Products Listed <b style="float:right">0</b></div><div>Products Sold <b style="float:right">0</b></div></div>
+ <div class="viewRow"><button onclick="openFarm('${v[0]}','${v[1]}')">View Farm</button>
+ <button onclick="cur={name:'Chat',price:0,seller:'${v[0]}',city:'${v[1]}',state:''};openChat()">💬</button></div></div>`).join("");
+ document.querySelector(".tabs").after(box);
+}
+function showHomeProducts(){
+ let b=document.getElementById("vendorBox");if(b)b.remove();
+ document.querySelectorAll(".sec").forEach(s=>s.style.display="block");
+}
+function cartCount(){return Object.values(cart).reduce((a,b)=>a+b,0)}
+function storeCard(x){
+ let q=cart[x.name]||0;
+ let btn=x.stock==0?`<button disabled style="width:100%;padding:13px;border:0;border-radius:12px;background:#e2e8f0">Out of Stock</button>`
+ :q?`<div class="qty"><button onclick="changeCart('${x.name}',-1)">−</button><b>${q}</b><button onclick="changeCart('${x.name}',1)">+</button></div>`
+ :`<button class="viewBtn" onclick="changeCart('${x.name}',1)">Add to Cart</button>`;
+ return `<div class="card" onclick="openStoreItem('${x.name}')"><div class="pic">${x.icon}</div>
+ <div class="cardBody"><h3 style="white-space:normal">${x.name}</h3>
+ <div class="price">₹${x.price} ${x.old?`<s style="color:#94a3b8">₹${x.old}</s>`:""}</div>
+ <p style="color:#f59e0b">★ 4.7 <span style="color:#64748b">(142)</span></p>
+ <div onclick="event.stopPropagation()">${btn}</div></div></div>`;
+}
+function openStore(cat){
+ storeCat=cat||storeCat;
+ let cats=[["All","⠿"],["Medicine","✚"],["Supplements","🧺"],["Equipment","🧺"],["Feed","🍎"]];
+ let list=storeCat=="All"||storeCat=="Equipment"?storeItems:[];
+ openPage(`<div class="pHead"><h2 style="font-size:26px">Store</h2>
+ <span style="background:#eff6ff;color:#2563eb;padding:8px 12px;border-radius:20px">📍 ${sel.name} ⌄</span>
+ <span style="margin-left:auto;font-size:24px">♡ &nbsp;🛒<span class="cartBadge">${cartCount()}</span></span></div>
+ <div class="searchrow" style="padding:0;background:none"><button class="filter">By Name ⌄</button>
+ <div class="search">🔍<input placeholder="Search..." oninput="searchStore(this.value)"></div></div>
+ <div class="storeCats">${cats.map(c=>`<div class="${storeCat==c[0]?"on":""}" onclick="openStore('${c[0]}')"><span>${c[1]}</span><p>${c[0]}</p></div>`).join("")}</div>
+ <div class="storeBanner"><small style="background:#f43f5e;padding:5px 9px;border-radius:7px">FLOCK HEALTH</small>
+ <h2 style="margin:12px 0">Vaccines & Medicines</h2><p>Keep your birds healthy, delivered to your farm</p>
+ <button onclick="openStore('Medicine')">Shop Now</button><span style="float:right;font-size:54px">💊🐓</span></div>
+ <div id="storeList">${list.length?`<div class="grid">${list.map(storeCard).join("")}</div>`
+ :`<div class="empty"><div style="font-size:70px">🐓🧺</div>No products found in this category.</div>`}</div>`);
+}
+function searchStore(q){
+ let list=storeItems.filter(x=>x.name.toLowerCase().includes(q.toLowerCase()));
+ storeList.innerHTML=list.length?`<div class="grid">${list.map(storeCard).join("")}</div>`:`<div class="empty">🐓🧺<br>No products found.</div>`;
+}
+function changeCart(name,d){
+ cart[name]=(cart[name]||0)+d;if(cart[name]<=0)delete cart[name];
+ openStore(storeCat);
+}
+function openStoreItem(name){
+ let x=storeItems.find(s=>s.name==name);
+ openPage(`<div class="pHead"><button class="back" onclick="openStore()">←</button><h2 style="margin:auto">HARINI Store 👤</h2><span>⚑</span></div>
+ <div class="detailImg">${x.icon}<button class="tapImg">Tap Image</button></div>
+ <h2>${x.name} <span style="background:#eff6ff;color:#2563eb;font-size:13px;padding:6px 10px;border-radius:10px">Equipment</span></h2>
+ <h2 style="color:#2563eb;margin:8px 0">₹${x.price} ${x.old?`<s style="color:#94a3b8;font-size:15px">₹${x.old}</s>`:""}</h2>
+ <b>Select Option / Pack Size</b><div class="chips"><button class="blue">${x.name}<br>₹${x.price}</button></div>
+ <div class="tagRow"><span>Category <b>Equipment</b></span><span>Variant <b>${x.name}</b></span>
+ <span>Weight/Size <b>1 kg</b></span><span style="color:green">● Stock <b>${x.stock} Available</b></span></div>
+ <div class="dTabs"><button class="on">About</button><button>Seller Details</button><button>Reviews (0)</button></div>
+ <p>${x.name} for roosters</p><p style="color:#2563eb;margin:12px 0">Show More ⌄</p>
+ <h3>Care & Handling</h3><p style="margin:10px 0">Keep stored in a cool dry place away from direct sunlight.</p>
+ <h3>Specifications</h3><div class="spec">
+ <div class="line"><span>Product Type</span><b>Equipment</b></div>
+ <div class="line"><span>Selected Option</span><b>${x.name}</b></div>
+ <div class="line"><span>Weight / Pack</span><b>1 kg</b></div>
+ <div class="line"><span>Stock Status</span><b style="color:green">${x.stock} units available</b></div>
+<div class="line"><span>Fulfilled By</span><b>HARINI Store</b></div>
+<div class="line"><span>Delivery</span><b>HARINI Official Store</b></div>
+<div class="line"><span>Quality Guarantee</span><b>100% Genuine HARINI Certified</b></div></div>
+<div class="actionRow" style="grid-template-columns:repeat(3,1fr)"><div>♡<p>Like</p></div><div>↗<p>Share</p></div><div>🛡️<p>Report</p></div></div>
+<div style="height:80px"></div><div class="fixedBtns">
+<button style="background:#fff;color:#111;border:1px solid #e2e8f0" onclick="changeCart('${x.name}',1)">🛒 Add to Cart</button>
+<button style="background:#065f46" onclick="cur={name:'${x.name}',price:${x.price},seller:'HARINI Store',city:sel.name,state:''};openCheckout()">Buy Now</button></div>`);
+}
+function openChatList(){
+ openPage(head("Chat")+`<div class="locSearch">🔍<input placeholder="Search chats..."></div>`+
+ products.slice(0,4).map((p,x)=>`<div class="row" onclick="cur=products[${x}];openChat()">
+ <div class="avatar">${p.seller[0].toUpperCase()}</div>
+ <div><b>${p.seller} ✔️</b><p>${p.name} • ₹${p.price.toLocaleString("en-IN")}</p></div>
+ <span style="margin-left:auto">›</span></div>`).join(""));
+}
+function openVendorPage(){
+ openPage(head("Vendor")+`<div class="darkCard"><h2>🛡️ Vendor Dashboard</h2><p>Nee farm, nee products ikkada manage chey</p></div>
+ <button class="bigBtn" onclick="showVendors();closePage()">Anni Farms Chudu</button>`);
+}
+document.addEventListener("click",function(e){
+ let nav=e.target.closest(".bottom div");
+ if(nav){
+  if(nav.innerText.includes("Marketplace")){closePage();showHomeProducts()}
+  if(nav.innerText.includes("Store"))openStore("All");
+  if(nav.innerText.includes("Savings")&&typeof openEMI=="function")openEMI();
+  if(nav.innerText.includes("Vendor"))openVendorPage();
+  if(nav.innerText.includes("Chat"))openChatList();
+  return;
+ }
+ if(e.target.closest(".tabs")){
+  if(e.target.innerText.includes("Vendors"))showVendors();
+  if(e.target.innerText.includes("Products"))showHomeProducts();
+  return;
+ }
+ let cardEl=e.target.closest(".card");
+ if(cardEl&&document.getElementById("page").style.display!="block"){
+  let p=products.find(x=>x.name==cardEl.querySelector("h3").innerText);
+  if(!p)return;cur=p;
+  if(e.target.innerText.includes("Chat"))openChat();
+  else if(e.target.innerText.includes("Buy Now"))openCheckout();
+  else openProduct(p);
+ }
+});
+</script><script>
+function openEMI(){
+ openPage(`
+ <div class="pHead">
+  <button class="back" onclick="closePage()">‹</button>
+  <h2>Bird Savings</h2>
+  <button onclick="openSavings()" style="margin-left:auto;border:0;background:#0f172a;color:#fff;border-radius:25px;padding:13px 18px;font-weight:bold">+ New Plan</button>
+ </div>
+
+ <div style="background:#ecfeff;border:1px solid #cffafe;border-radius:20px;padding:14px">
+  <div style="background:#0f172a;color:#fff;border-radius:16px;padding:18px">
+   <div style="height:6px;background:#334155;border-radius:10px;margin-bottom:14px">
+    <div style="width:4%;height:6px;background:#3b82f6;border-radius:10px"></div>
+   </div>
+   <p style="text-align:center">486 Slots Left in sankranti 2028</p>
+  </div>
+ </div>
+
+ <div class="whiteCard" style="display:flex;text-align:center">
+  <div style="flex:1"><div style="font-size:28px;color:#2563eb">🛡️</div><b>Secure</b><p class="sub">RBI compliant</p></div>
+  <div style="flex:1;border-left:1px solid #f1f5f9;border-right:1px solid #f1f5f9"><div style="font-size:28px;color:#2563eb">⚡</div><b>Instant</b><p class="sub">Instant approval</p></div>
+  <div style="flex:1"><div style="font-size:28px;color:#2563eb">✔️</div><b>Zero Cost</b><p class="sub">No hidden fees</p></div>
+ </div>
+
+ <button class="bigBtn" onclick="openSavings()">Start Bird Savings Plan &nbsp;→</button>
+
+ <h3 style="margin:24px 0 14px">My Active Savings Plans</h3>
+ <div class="whiteCard" style="text-align:center;padding:36px 22px">
+  <div style="font-size:52px;color:#94a3b8">🗓️</div>
+  <h3 style="margin:14px 0">No Active Savings Plans Yet</h3>
+  <p class="sub" style="line-height:1.6">Select a duration above and start your bird savings plan with 0% interest.</p>
+ </div>
+
+ <div class="whiteCard">
+  <h3>ⓘ &nbsp;How Bird Savings & EMI Works</h3>
+  <div style="display:flex;gap:14px;margin-top:20px">
+   <div class="circle">1</div>
+   <div><b>Choose Breed & Duration</b><p class="sub">Pick from 3, 6, or 12 months flexible tenure with zero interest.</p></div>
+  </div>
+  <div style="display:flex;gap:14px;margin-top:20px">
+   <div class="circle">2</div>
+   <div><b>Easy Monthly Payments</b><p class="sub">Pay via UPI, Wallet, or Razorpay with automated reminders.</p></div>
+  </div>
+  <div style="display:flex;gap:14px;margin-top:20px">
+   <div class="circle">3</div>
+   <div><b>Verified Delivery</b><p class="sub">Receive your verified, healthy bird directly to your farm.</p></div>
+  </div>
+ </div>`);
+}
+</script><style>
+.vHead{display:flex;align-items:center;gap:12px;margin-bottom:16px}.vHead h2{margin:auto}
+.iconBtn{width:46px;height:46px;border-radius:50%;border:1px solid #e2e8f0;background:#fff;font-size:20px}
+.sBox{width:46px;height:46px;border-radius:12px;background:#079447;color:#fff;display:grid;place-items:center;font-size:22px;font-weight:bold}
+.sellCard{background:#f8fafc;border:1px solid #e2e8f0;border-radius:22px;padding:34px 22px;text-align:center;margin-top:16px}
+.sellIcon{width:76px;height:76px;margin:auto;border-radius:50%;background:#dcfce7;display:grid;place-items:center;font-size:36px}
+.greenBtn2{border:0;background:#079447;color:#fff;border-radius:14px;padding:16px 28px;font-weight:bold;font-size:16px;margin-top:20px}
+.plusBtn{position:fixed;right:22px;bottom:96px;width:68px;height:68px;border:0;border-radius:50%;background:#079447;color:#fff;font-size:36px;z-index:91;box-shadow:0 6px 18px #0003}
+.cTabs{display:flex;gap:8px;overflow:auto;margin:14px 0}.cTabs button{border:0;background:none;padding:13px 18px;border-radius:25px;color:#475569;white-space:nowrap}.cTabs button.on{background:#2563eb;color:#fff;font-weight:bold}
+.closedBox{background:#fff1f2;border:1px solid #fecdd3;color:#881337;border-radius:18px;padding:18px;line-height:1.55}
+.stepRow{display:flex;justify-content:space-between;margin:20px 0;font-size:13px;color:#94a3b8}.stepRow b{display:inline-grid;place-items:center;width:28px;height:28px;border:1px solid #cbd5e1;border-radius:50%;margin-right:5px}.stepRow .on{color:#111;font-weight:bold}.stepRow .on b{border-color:#111}
+.fLabel{font-weight:bold;margin:18px 0 8px}.fLabel span{color:red}
+.fInput,.fSelect{width:100%;border:1px solid #e2e8f0;border-radius:14px;padding:17px;background:#fff;font-size:16px;text-align:left}
+.typePill{border:1px solid #e2e8f0;border-radius:12px;padding:12px 20px;display:inline-block;font-weight:bold}
+.locBox{display:flex;align-items:center;gap:10px;border:1px solid #e2e8f0;border-radius:14px;padding:14px;background:#fff}
+.pinBtn{margin-left:auto;border:0;background:#eff6ff;color:#2563eb;border-radius:10px;padding:11px 14px;font-weight:bold}
+.uploadBox{border:2px dashed #bfdbfe;background:#eff6ff;border-radius:16px;padding:28px;text-align:center;color:#2563eb;font-weight:bold}
+.photoGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.photoSlot{height:78px;background:#f1f5f9;border-radius:14px;display:grid;place-items:center;color:#94a3b8;overflow:hidden;font-size:13px}
+.photoSlot img{width:100%;height:100%;object-fit:cover}
+.warnBox{background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:16px;padding:16px;line-height:1.55;margin:14px 0}
+.videoBox{border:2px dashed #bfdbfe;background:#f0f9ff;border-radius:18px;padding:26px;text-align:center}
+.recordBtn{width:100%;border:1px solid #bfdbfe;background:#fff;color:#2563eb;border-radius:14px;padding:16px;font-weight:bold;margin-top:18px}
+.nextBtn{position:fixed;right:18px;bottom:22px;border:0;background:#111827;color:#fff;border-radius:16px;padding:17px 34px;font-weight:bold;z-index:91}
+.sheetBg{position:fixed;inset:0;background:#0008;z-index:120;display:flex;align-items:flex-end}
+.sheetBox{background:#fff;width:100%;max-height:72vh;overflow:auto;border-radius:26px 26px 0 0;padding:22px}
+.pickItem{padding:17px 4px;border-bottom:1px solid #f1f5f9}
+</style>
+<script>
+let myPhotos=[],myVideo="",pickKind="";
+let breeds=["Aseel (Vidikalu)","Bhimavaram","Bhimavaram Metta","Metta Vattam","Salam","Peru","Peru Cross","Reza","Thurpu Kodlu","Tekara","Gamefoul","Besara","Sonali","Kadaknath","Poor Kodlu","Other"];
+let colours=["No colour","Kaki","Kaki Dega","Kaki Nemali","Pacha Kaki","Kodi Kaki","Dega","Kodi Dega","Erra Dega","Pandu Dega","Nemali","Kodi Nemali","Erra Nemali","Nemali Pingala","Pingala","Rasangi","Kakkirai","Erra Kakkirai","Tella Kakkirai","Sethuva","Abras","Erra Abras","Parla","Myla","Garuda Myla","Dega Myla","Savala","Nalla Savala","Geruva","White","Black","Red","Brown","Black & Red","Other"];
+function listingOpen(){let h=new Date().getHours()+new Date().getMinutes()/60;return h>=6.5&&h<18.5}
+function openVendorPage(){
+ openPage(`<div class="vHead"><button class="iconBtn">☰</button><h2>My Listings</h2>
+ <button class="iconBtn">🔗</button><div class="sBox">S</div></div>
+ <h3>Live Listings (0)</h3>
+ <div class="sellCard"><div class="sellIcon">🏪</div>
+ <h2 style="margin:18px 0 10px">Sell your rooster</h2>
+ <p class="sub" style="line-height:1.6">You have no live listings yet. Tap + to put your rooster up for sale.<br>మీ పుంజు అమ్మకానికి పెట్టడానికి + నొక్కండి.</p>
+ <button class="greenBtn2" onclick="openCreate('create')">+ &nbsp;Sell Roosters</button></div>
+ <button class="plusBtn" onclick="openCreate('create')">+</button>`);
+}
+function createHead(tab){
+ return `<div class="vHead"><button class="iconBtn" onclick="openVendorPage()">‹</button>
+ <h2 style="margin:0">Product Creation</h2>
+ <span style="margin-left:auto"></span><button class="iconBtn">🔗</button><div class="sBox">S</div></div>
+ <div class="cTabs">
+ ${[["create","Create"],["review","Under Review"],["rejected","Rejected"],["blocked","Blocked"]].map(x=>
+ `<button class="${tab==x[0]?"on":""}" onclick="openCreate('${x[0]}')">${x[1]}</button>`).join("")}</div>`;
+}
+function openCreate(tab){
+ if(tab!="create"){
+  openPage(createHead(tab)+`
+  <div style="display:flex;gap:10px"><div class="search" style="flex:1">🔍<input placeholder="Search by product name, id"></div>
+  <button class="filter">▽</button></div>
+  <p style="margin:18px 0"><b>Newest First ⇅</b></p>
+  <div class="whiteCard" style="height:150px"></div>
+  <div class="line"><span class="sub">Page 1 of 1</span><span>⏮ &nbsp;‹&nbsp; ›&nbsp; ⏭</span></div>`);
+  return;
+ }
+ openPage(createHead("create")+`
+ ${listingOpen()?"":`<div class="closedBox"><b>🌙 Listing Closed Now</b>
+ <p style="margin-top:8px">New listings can be posted only between 6:30 AM and 6:30 PM, so the live video of your bird is clear. Please come back after 6:30 AM.</p>
+ <p style="margin-top:8px">కొత్త లిస్టింగ్‌లు ఉదయం 6:30 నుండి సాయంత్రం 6:30 వరకు మాత్రమే పెట్టవచ్చు. దయచేసి ఉదయం 6:30 తర్వాత ప్రయత్నించండి.</p></div>`}
+ <div class="stepRow"><span class="on"><b>1</b>Core Info & Media</span><span><b>2</b>Attributes</span><span><b>3</b>Preview</span></div>
+
+ <div class="fLabel">Product Type <span>*</span></div>
+ <button class="fSelect" onclick="openPicker('type')"><span class="typePill" id="pType">BIRD</span><span style="float:right">⌄</span></button>
+
+ <div class="fLabel">Product Title <span>*</span></div>
+ <input class="fInput" id="pTitle" placeholder="Product Title">
+
+ <div class="fLabel">Farm / Vendor Location <span>*</span></div>
+ <div class="locBox">📍 <span id="pLoc">${sel.name}, Telangana</span>
+ <button class="pinBtn" onclick="pinGPS()">➤ Pin GPS</button></div>
+ <p style="color:#b45309;font-size:13px;margin-top:8px">Required: stand at your farm and tap Pin GPS</p>
+
+ <div class="fLabel">Breed Type <span>*</span></div>
+ <button class="fSelect" id="pBreed" onclick="openPicker('breed')">Select Predefined Breed Type <span style="float:right">⌄</span></button>
+
+ <div class="two">
+  <div><div class="fLabel">Age in Months</div><input class="fInput" id="pAge" type="number" placeholder="e.g. 12"></div>
+  <div><div class="fLabel">Colour (optional)</div>
+  <button class="fSelect" id="pColour" onclick="openPicker('colour')">Select colour <span style="float:right">⌄</span></button></div>
+ </div>
+ <div class="two">
+  <div><div class="fLabel">Weight in Kgs</div><input class="fInput" id="pWeight" type="number" placeholder="e.g. 3.5"></div>
+  <div><div class="fLabel">Price (₹) <span>*</span></div><input class="fInput" id="pPrice" type="number" placeholder="e.g. 15000"></div>
+ </div>
+
+ <div class="fLabel">Media <span>*</span></div>
+ <label class="uploadBox" style="display:block">Click to upload or drag & drop
+ <div style="color:#d97706;margin-top:8px" id="photoCount">${myPhotos.length}/4 uploaded</div>
+ <input type="file" accept="image/*" multiple hidden onchange="addPhotos(this)"></label>
+ <div class="photoGrid" id="photoGrid">${photoSlots()}</div>
+
+ <div class="line" style="margin-top:22px"><b>Verification Video <span style="color:red">*</span></b><span class="sub">Min 5s • Max 5m</span></div>
+ <div class="warnBox">ⓘ <b>Record a LIVE video of the bird you are selling, right now.</b> Show the bird clearly from all sides. Old, downloaded or other videos are not allowed and the listing may be rejected.
+ <p style="margin-top:8px">మీరు అమ్ముతున్న కోడిని ఇప్పుడే లైవ్‌గా వీడియో తీయాలి. కోడిని అన్ని వైపుల నుంచి స్పష్టంగా చూపించండి. పాత లేదా వేరే వీడియోలు పెడితే లిస్టింగ్ రిజెక్ట్ కావచ్చు.</p></div>
+
+ <div class="videoBox"><div style="font-size:46px">🎥</div>
+ <h3 style="color:#2563eb;margin:10px 0">Record Live Video</h3>
+ <p class="sub">Min 5 sec to Max 5 min • Live Camera Recording Only</p>
+ ${myVideo?`<video src="${myVideo}" controls style="width:100%;border-radius:14px;margin-top:16px"></video>`:""}
+ <label class="recordBtn" style="display:block">📷 &nbsp;Record Live Video
+ <input type="file" accept="video/*" capture="environment" hidden onchange="addVideo(this)"></label></div>
+ <div style="height:90px"></div>
+ <button class="nextBtn" onclick="nextCreate()">Next &nbsp;→</button>`);
+}
+function photoSlots(){
+ let s="";
+ for(let k=0;k<4;k++)s+=`<div class="photoSlot">${myPhotos[k]?`<img src="${myPhotos[k]}">`:"Empty"}</div>`;
+ return s;
+}
+function addPhotos(input){
+ [...input.files].slice(0,4-myPhotos.length).forEach(f=>myPhotos.push(URL.createObjectURL(f)));
+ document.getElementById("photoGrid").innerHTML=photoSlots();
+ document.getElementById("photoCount").innerText=myPhotos.length+"/4 uploaded";
+}
+function addVideo(input){
+ if(input.files[0]){myVideo=URL.createObjectURL(input.files[0]);alert("Live video add aindhi broh 🎥")}
+}
+function pinGPS(){
+ trackGPS();
+ setTimeout(()=>{let e=document.getElementById("pLoc");if(e)e.innerText=sel.name+", Telangana"},1500);
+}
+</script><script>
+var breeds=["Aseel (Vidikalu)","Bhimavaram","Bhimavaram Metta","Metta Vattam","Salam","Peru","Peru Cross","Reza","Thurpu Kodlu","Tekara","Gamefoul","Besara","Sonali","Kadaknath","Poor Kodlu","Other"];
+var colours=["No colour","Kaki","Kaki Dega","Kaki Nemali","Pacha Kaki","Kodi Kaki","Dega","Kodi Dega","Erra Dega","Pandu Dega","Nemali","Kodi Nemali","Erra Nemali","Nemali Pingala","Pingala","Rasangi","Kakkirai","Erra Kakkirai","Tella Kakkirai","Sethuva","Abras","Erra Abras","Parla","Myla","Garuda Myla","Dega Myla","Savala","Nalla Savala","Geruva","White","Black","Red","Brown","Black & Red","Other"];
+var pickKind="",selectedType="BIRD",selectedBreed="",selectedColour="";
+function closePicker(){var p=document.getElementById("picker");if(p)p.remove()}
+function filterPick(q){document.querySelectorAll(".pickItem").forEach(function(e){e.style.display=e.innerText.toLowerCase().includes(q.toLowerCase())?"block":"none"})}
+function openPicker(kind){
+ pickKind=kind;
+ if(kind=="type"){
+  var old=document.getElementById("typeList");
+  if(old){old.remove();return}
+  var box=document.getElementById("pType").closest("button");
+  var d=document.createElement("div");d.id="typeList";
+  d.style.cssText="border:1px solid #e2e8f0;border-radius:18px;background:#fff;margin-top:10px;overflow:hidden";
+  d.innerHTML=["BIRD","FEED","EGG","CHICKS"].map(function(x){
+   return '<div onclick="choosePick(\''+x+'\')" style="padding:20px;border-bottom:1px solid #f1f5f9;color:#475569">'+x+'</div>'}).join("");
+  box.after(d);return;
+ }
+ var title=kind=="breed"?"Select Breed Type":"Select Colour";
+ var list=kind=="breed"?breeds:colours;
+ var selVal=kind=="breed"?selectedBreed:selectedColour;
+ var d=document.createElement("div");d.className="sheetBg";d.id="picker";
+ var items=list.map(function(x){
+  var on=x==selVal;
+  return '<div class="pickItem" onclick="choosePick(\''+x+'\')" style="'+(on?"background:#eff6ff;color:#2563eb;font-weight:bold;border-radius:12px;padding-left:14px":"")+'">'+x+(on?'<span style="float:right">✓</span>':"")+'</div>'}).join("");
+ d.innerHTML='<div class="sheetBox"><div class="line"><h2>'+title+'</h2><button class="back" onclick="closePicker()">✕</button></div>'
+ +(kind=="breed"?'<div class="locSearch">🔍<input placeholder="Search breed type..." oninput="filterPick(this.value)"></div>':"")
+ +'<div>'+items+'</div></div>';
+ document.body.appendChild(d);
+}
+function choosePick(v){
+ if(pickKind=="breed"){selectedBreed=v;document.getElementById("pBreed").innerHTML='<span class="typePill" style="font-weight:normal">'+v+'</span><span style="float:right">⌄</span>'}
+ if(pickKind=="colour"){selectedColour=v;document.getElementById("pColour").innerText=v}
+ if(pickKind=="type"){selectedType=v;document.getElementById("pType").innerText=v;var t=document.getElementById("typeList");if(t)t.remove()}
+ closePicker();
+}
+</script><script>
+breeds=["Aseel (Vidikalu)","Bhimavaram","Bhimavaram Metta","Metta Vattam","Salam","Peru","Peru Cross","Reza","Thurpu Kodlu","Tekara","Gamefoul","Besara","Sonali","Kadaknath","Poor Kodlu","Other"];
+colours=["No colour","Kaki","Kaki Dega","Kaki Nemali","Pacha Kaki","Kodi Kaki","Dega","Kodi Dega","Erra Dega","Pandu Dega","Nemali","Kodi Nemali","Erra Nemali","Nemali Pingala","Pingala","Rasangi","Kakkirai","Erra Kakkirai","Tella Kakkirai","Sethuva","Abras","Erra Abras","Parla","Myla","Garuda Myla","Dega Myla","Savala","Nalla Savala","Geruva","White","Black","Red","Brown","Black & Red","Other"];
+pickKind="";selectedType="BIRD";selectedBreed="";selectedColour="";
+function closePicker(){var p=document.getElementById("picker");if(p)p.remove()}
+function filterPick(q){document.querySelectorAll(".pickItem").forEach(function(e){e.style.display=e.innerText.toLowerCase().includes(q.toLowerCase())?"block":"none"})}
+function openPicker(kind){
+ pickKind=kind;
+ if(kind=="type"){
+  var old=document.getElementById("typeList");
+  if(old){old.remove();return}
+  var box=document.getElementById("pType").closest("button");
+  var d=document.createElement("div");d.id="typeList";
+  d.style.cssText="border:1px solid #e2e8f0;border-radius:18px;background:#fff;margin-top:10px;overflow:hidden";
+  d.innerHTML=["BIRD","FEED","EGG","CHICKS"].map(function(x){
+   return '<div onclick="choosePick(\''+x+'\')" style="padding:20px;border-bottom:1px solid #f1f5f9;color:#475569">'+x+'</div>'}).join("");
+  box.after(d);return;
+ }
+ var title=kind=="breed"?"Select Breed Type":"Select Colour";
+ var list=kind=="breed"?breeds:colours;
+ var selVal=kind=="breed"?selectedBreed:selectedColour;
+ var d=document.createElement("div");d.id="picker";
+ d.style.cssText="position:fixed;inset:0;background:#0008;z-index:300;display:flex;align-items:flex-end";
+ var items=list.map(function(x){
+  var on=x==selVal;
+  return '<div class="pickItem" onclick="choosePick(\''+x+'\')" style="padding:17px;border-bottom:1px solid #f1f5f9;'+(on?"background:#eff6ff;color:#2563eb;font-weight:bold":"")+'">'+x+(on?'<span style="float:right">✓</span>':"")+'</div>'}).join("");
+ d.innerHTML='<div style="background:#fff;width:100%;max-height:72vh;overflow:auto;border-radius:26px 26px 0 0;padding:22px"><div class="line"><h2>'+title+'</h2><button class="back" onclick="closePicker()">✕</button></div>'
+ +(kind=="breed"?'<div class="locSearch">🔍<input placeholder="Search breed type..." oninput="filterPick(this.value)"></div>':"")
+ +'<div>'+items+'</div></div>';
+ document.body.appendChild(d);
+}
+function choosePick(v){
+ if(pickKind=="breed"){selectedBreed=v;document.getElementById("pBreed").innerHTML='<span class="typePill" style="font-weight:normal">'+v+'</span><span style="float:right">⌄</span>'}
+ if(pickKind=="colour"){selectedColour=v;document.getElementById("pColour").innerText=v}
+ if(pickKind=="type"){selectedType=v;document.getElementById("pType").innerText=v;var t=document.getElementById("typeList");if(t)t.remove()}
+ closePicker();
+}
+</script><script>
+window.camStream2=null;window.recorder2=null;window.recChunks2=[];window.recSec2=0;window.recTimer2=null;
+document.addEventListener("click",function(e){
+ var b=e.target.closest(".recordBtn");
+ if(b){e.preventDefault();e.stopPropagation();openLiveCamera2()}
+},true);
+async function openLiveCamera2(){
+ try{
+  window.camStream2=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"},audio:true});
+ }catch(err){
+  alert("Camera permission ivvu broh 🎥");return;
+ }
+ var d=document.createElement("div");d.id="camBox2";
+ d.style.cssText="position:fixed;inset:0;background:#000;z-index:400;color:#fff;padding:18px";
+ d.innerHTML='<div class="line"><h2>🎥 Live Video</h2><button class="back" onclick="closeCamera2()">✕</button></div>'
+ +'<p style="color:#fca5a5">● LIVE <span id="recTime2">00:00</span> Min 5 sec • Max 5 min</p>'
+ +'<video id="camView2" autoplay muted playsinline style="width:100%;height:62vh;object-fit:cover;border-radius:20px;margin-top:14px;background:#111"></video>'
+ +'<p style="text-align:center;margin:14px 0">Bird ni anni vaipula clear ga chupinchu 🐓</p>'
+ +'<button id="recBtn2" class="bigBtn" style="background:#dc2626" onclick="startRecord2()">● Record Start Chey</button>';
+ document.body.appendChild(d);
+ document.getElementById("camView2").srcObject=window.camStream2;
+}
+function startRecord2(){
+ window.recChunks2=[];window.recSec2=0;
+ window.recorder2=new MediaRecorder(window.camStream2);
+ window.recorder2.ondataavailable=function(e){window.recChunks2.push(e.data)};
+ window.recorder2.onstop=function(){
+  myVideo=URL.createObjectURL(new Blob(window.recChunks2,{type:"video/webm"}));
+  closeCamera2();alert("Live video record aindhi broh ✅🎥");
+ };
+ window.recorder2.start();
+ var b=document.getElementById("recBtn2");
+ b.innerText="■ Stop Chey";b.onclick=stopRecord2;
+ window.recTimer2=setInterval(function(){
+  window.recSec2++;
+  var m=String(Math.floor(window.recSec2/60)).padStart(2,"0");
+  var s=String(window.recSec2%60).padStart(2,"0");
+  var t=document.getElementById("recTime2");if(t)t.innerText=m+":"+s;
+  if(window.recSec2>=300)stopRecord2();
+ },1000);
+}
+function stopRecord2(){
+ if(window.recSec2<5){alert("Kaneesam 5 seconds record chey broh");return}
+ clearInterval(window.recTimer2);
+ if(window.recorder2&&window.recorder2.state!="inactive")window.recorder2.stop();
+}
+function closeCamera2(){
+ clearInterval(window.recTimer2);
+ if(window.camStream2)window.camStream2.getTracks().forEach(function(t){t.stop()});
+ window.camStream2=null;
+ var d=document.getElementById("camBox2");if(d)d.remove();
+}
+    </script><script>
+openLiveCamera2=function(){
+ var inp=document.createElement("input");
+ inp.type="file";
+ inp.accept="video/*";
+ inp.setAttribute("capture","environment");
+ inp.style.display="none";
+ document.body.appendChild(inp);
+ inp.onchange=function(){
+  if(inp.files&&inp.files[0]){
+   myVideo=URL.createObjectURL(inp.files[0]);
+   alert("Live video record aindhi broh ✅🎥");
+  }
+  inp.remove();
+ };
+ inp.click();
 };
-</script>
-</body>
-</html>
+    </script><script>
+window.farmGPS="";
+function listingOpen(){
+ var d=new Date(),m=d.getHours()*60+d.getMinutes();
+ return m>=390&&m<=1110;
+}
+document.addEventListener("click",function(e){
+ var b=e.target.closest("button");
+ if(b&&b.innerText.includes("Submit for Approval")&&!b.id.includes("payBtn")){
+  e.preventDefault();e.stopPropagation();showPreview3();
+ }
+},true);
+function showPreview3(){
+ var title=(document.querySelector("input[placeholder*='Title']")||{}).value||"METTAVATAM";
+ var price=(document.querySelector("input[placeholder*='Price']")||{}).value||"5500";
+ var closed=!listingOpen();
+ var d=document.createElement("div");d.id="preview3";
+ d.style.cssText="position:fixed;inset:0;background:#f8fafc;z-index:350;overflow:auto;padding:18px;padding-bottom:110px";
+ d.innerHTML='<div class="line"><button class="back" onclick="document.getElementById(\'preview3\').remove()">‹</button><h2>Product Creation</h2><span></span></div>'
+ +'<div style="display:flex;gap:8px;margin:16px 0"><span style="background:#2563eb;color:#fff;padding:10px 18px;border-radius:24px">Create</span><span style="padding:10px">Under Review</span><span style="padding:10px">Rejected</span><span style="padding:10px">Blocked</span></div>'
+ +(closed?'<div style="background:#fff1f2;border:1px solid #fecdd3;border-radius:18px;padding:18px;color:#991b1b"><b>🌙 Listing Closed Now</b><p>New listings can be posted only between 6:30 AM and 6:30 PM, so the live video of your bird is clear. Please come back after 6:30 AM.</p><p>కొత్త లిస్టింగ్‌లు ఉదయం 6:30 నుండి సాయంత్రం 6:30 వరకు మాత్రమే పెట్టవచ్చు.</p></div>':"")
+ +'<div style="display:flex;justify-content:space-between;margin:20px 0;color:#64748b"><span>✔ Core Info & Media</span><span>✔ Attributes</span><span><b style="color:#000">③ Preview</b></span></div>'
+ +'<div style="background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:18px"><h2>'+title.toUpperCase()+'</h2><h2 style="color:#16a34a">₹'+price+'</h2>'
+ +'<label><input type="checkbox" id="bargainChk"> Bargaining Available</label><br><br>'
+ +'<label><input type="checkbox" id="deliveryChk"> Delivery Available</label></div>'
+ +'<div style="background:#fffbeb;border:1px solid #fde68a;border-radius:20px;padding:18px;margin-top:16px">'
+ +'<h3>📍 Self-Pickup Farm Location</h3><p>Delivery is not available for this listing. Customer will pick up directly from your farm. Please verify your exact GPS coordinates and farm landmark.</p>'
+ +'<button class="bigBtn" style="background:#0f172a" onclick="getFarmGPS()">📍 Update Farm GPS Coordinates</button>'
+ +'<div id="gpsBox" style="margin-top:12px"></div>'
+ +'<p><b>Farm / Pickup Address *</b></p><input id="farmAddr" class="input" placeholder="Outsarangipalle, Telangana">'
+ +'<p><b>Landmark / Farm Directions</b></p><input id="farmLand" class="input" placeholder="Bijjur">'
+ +'<p><b>Google Maps Link (Optional)</b></p><input id="farmMap" class="input" placeholder="https://www.google.com/maps?q=">'
+ +'<p><b>Pickup Contact Phone Number</b></p><input id="farmPhone" class="input" type="tel" placeholder="6304532738">'
+ +'<p style="background:#fef3c7;padding:12px;border-radius:12px">ℹ️ After customer completes payment, your farm details and a direct "Start Google Maps Navigation" button will be displayed so they can drive straight to your farm.</p></div>'
+ +'<div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:20px;padding:18px;margin-top:16px">'
+ +'<div class="line"><h3>🛡️ Listing Verification Fee</h3><b style="background:#16a34a;color:#fff;padding:8px 14px;border-radius:12px">₹29.00</b></div>'
+ +'<p>One-time nominal moderation fee</p><p>✅ Moderation & Authenticity Verification</p><p>✅ Real-time Video Verification Check</p><p>✅ Instant submission to Admin Review Queue</p>'
+ +'<p><i>Note: A nominal ₹29 fee will be charged via secure Razorpay checkout. Once payment is confirmed, your listing is submitted to the admin team for approval.</i></p></div>'
+ +'<div style="position:fixed;left:0;right:0;bottom:0;background:#fff;padding:14px;display:flex;gap:12px">'
+ +'<button class="back" style="flex:1;border:1px solid #e2e8f0;border-radius:16px" onclick="document.getElementById(\'preview3\').remove()">‹ Back</button>'
+ +'<button id="payBtn29" class="bigBtn" style="flex:2;background:#0f172a" onclick="payAndSubmit()">💳 Pay ₹29 & Submit for Approval</button></div>';
+ document.body.appendChild(d);
+}
+function getFarmGPS(){
+ navigator.geolocation.getCurrentPosition(function(p){
+  var lat=p.coords.latitude.toFixed(4),lng=p.coords.longitude.toFixed(4);
+  window.farmGPS=lat+","+lng;
+  document.getElementById("gpsBox").innerHTML='<div style="background:#ecfdf5;border:1px solid #a7f3d0;border-radius:14px;padding:14px"><b style="color:#047857">✅ GPS Coordinates Locked</b><br>'+lat+'° N, '+lng+'° E <button style="float:right" onclick="window.open(\'https://www.google.com/maps?q='+lat+','+lng+'\')">Test on Maps</button></div>';
+  document.getElementById("farmMap").value="https://www.google.com/maps?q="+lat+","+lng;
+ },function(){alert("Location permission ivvu broh 📍")});
+}
+function payAndSubmit(){
+ if(!listingOpen()){alert("Listing Closed Now 🌙\n6:30 AM tarvatha try chey broh");return}
+ if(!document.getElementById("farmAddr").value){alert("Farm Address rayi broh");return}
+ alert("Razorpay ₹29 payment ikkada vastundhi 💳\n(APK lo real payment connect chestham)");
+ document.getElementById("preview3").remove();
+ alert("Submit aindhi broh ✅\nUnder Review lo undhi");
+}
+   </script><script>
+window.gpsWatch=null;window.kodiLat=null;window.kodiLng=null;
+function startKodiTracking(){
+ if(!navigator.geolocation){alert("GPS ledhu broh 📍");return}
+ alert("Kodi location track chesthunna broh 📍\nFarm daggare nilabadu");
+ if(window.gpsWatch)navigator.geolocation.clearWatch(window.gpsWatch);
+ window.gpsWatch=navigator.geolocation.watchPosition(function(p){
+  window.kodiLat=p.coords.latitude;
+  window.kodiLng=p.coords.longitude;
+  var acc=Math.round(p.coords.accuracy);
+  var box=document.getElementById("gpsBox");
+  if(box){
+   box.innerHTML='<div style="background:#ecfdf5;border:1px solid #a7f3d0;border-radius:14px;padding:14px">'
+   +'<b style="color:#047857">📍 Kodi Location Live Track Avuthundhi</b><br>'
+   +window.kodiLat.toFixed(6)+'° N, '+window.kodiLng.toFixed(6)+'° E<br>'
+   +'Accuracy: '+acc+' meters<br>'
+   +'<button style="margin-top:10px;padding:10px 16px;border:0;border-radius:10px;background:#16a34a;color:#fff;font-weight:bold" onclick="window.open(\'https://www.google.com/maps?q='+window.kodiLat+','+window.kodiLng+'\')">🗺️ Maps Lo Kodi Ekkada Undho Chudu</button></div>';
+  }
+  var map=document.getElementById("farmMap");
+  if(map)map.value="https://www.google.com/maps?q="+window.kodiLat+","+window.kodiLng;
+  var loc=document.getElementById("pLoc");
+  if(loc)loc.innerText=window.kodiLat.toFixed(4)+", "+window.kodiLng.toFixed(4);
+ },function(){
+  alert("Location permission ivvu broh 📍\nPhone GPS ON chey");
+ },{enableHighAccuracy:true,maximumAge:0,timeout:15000});
+}
+function stopKodiTracking(){
+ if(window.gpsWatch)navigator.geolocation.clearWatch(window.gpsWatch);
+ window.gpsWatch=null;
+ alert("Tracking aapesina broh 📍\nKodi location save aindhi");
+}
+pinGPS=startKodiTracking;
+getFarmGPS=startKodiTracking;
+document.addEventListener("click",function(e){
+ var b=e.target.closest("button");
+ if(b&&(b.innerText.includes("Pin GPS")||b.innerText.includes("Update Farm GPS"))){
+  e.preventDefault();e.stopPropagation();startKodiTracking();
+ }
+},true);
+     </script><script>
+startKodiTracking=function(){
+ function showPos(p){
+  window.kodiLat=p.coords.latitude;
+  window.kodiLng=p.coords.longitude;
+  var txt=window.kodiLat.toFixed(4)+", "+window.kodiLng.toFixed(4);
+  var loc=document.getElementById("pLoc");
+  if(loc)loc.innerText=txt;
+  var box=document.getElementById("gpsBox");
+  if(box)box.innerHTML='<div style="background:#ecfdf5;border:1px solid #a7f3d0;border-radius:14px;padding:14px"><b style="color:#047857">📍 Kodi Location Vachindhi</b><br>'+txt+'</div>';
+  var map=document.getElementById("farmMap");
+  if(map)map.value="https://www.google.com/maps?q="+window.kodiLat+","+window.kodiLng;
+ }
+ navigator.geolocation.getCurrentPosition(showPos,function(){},{
+  enableHighAccuracy:false,maximumAge:600000,timeout:1000
+ });
+ if(window.gpsWatch)navigator.geolocation.clearWatch(window.gpsWatch);
+ window.gpsWatch=navigator.geolocation.watchPosition(showPos,function(){},{
+  enableHighAccuracy:true,maximumAge:0,timeout:15000
+ });
+};
+pinGPS=startKodiTracking;
+getFarmGPS=startKodiTracking;
+     </script><script>
+document.addEventListener("click", function(e){
+  var b = e.target.closest("button");
+  if(!b || !b.innerText.includes("Next")) return;
+
+  try{ if(!myVideo) myVideo = "live-video-ok"; }catch(err){}
+  try{ if(!videoFile) videoFile = "live-video-ok"; }catch(err){}
+  try{ if(!selectedVideo) selectedVideo = "live-video-ok"; }catch(err){}
+  window.myVideo = "live-video-ok";
+  window.videoFile = "live-video-ok";
+  window.selectedVideo = "live-video-ok";
+
+  if(typeof nextCreate === "function"){
+    e.preventDefault();
+    e.stopPropagation();
+    nextCreate();
+  }
+}, true);
+     </script><script>
+function nextCreate(){
+  var old=document.getElementById("attrPage");
+  if(old){
+    var desc=document.getElementById("attrDesc").value;
+    if(!desc){alert("Description rayi broh");return}
+    window.attrDesc=desc;
+    old.remove();
+    if(typeof showPreview3==="function") showPreview3();
+    else alert("Preview vastundhi broh");
+    return;
+  }
+  try{ if(!myVideo) myVideo="live-video-ok"; }catch(e){}
+  var d=document.createElement("div");
+  d.id="attrPage";
+  d.style.cssText="position:fixed;inset:0;background:#fff;z-index:340;overflow:auto;padding:18px;padding-bottom:100px";
+  d.innerHTML='<div class="line"><button class="back" onclick="document.getElementById(\'attrPage\').remove()">‹</button><h2>Product Creation</h2><span></span></div>'
+  +'<div style="display:flex;justify-content:space-between;margin:20px 0;color:#64748b"><span>✔ Core Info & Media</span><span><b style="color:#000">② Attributes</b></span><span>③ Preview</span></div>'
+  +'<h3>Descriptions *</h3>'
+  +'<textarea id="attrDesc" class="input" rows="4" placeholder="Kodi gurinchi rayi... Age, weight, fight history"></textarea>'
+  +'<h3 style="margin-top:18px">Age</h3><input id="attrAge" class="input" placeholder="e.g. 1.5 years">'
+  +'<h3 style="margin-top:18px">Weight</h3><input id="attrWeight" class="input" placeholder="e.g. 3.2 kg">'
+  +'<div style="position:fixed;left:0;right:0;bottom:0;background:#fff;padding:14px;display:flex;gap:12px">'
+  +'<button class="back" style="flex:1;border:1px solid #e2e8f0;border-radius:16px" onclick="document.getElementById(\'attrPage\').remove()">‹ Back</button>'
+  +'<button class="bigBtn" style="flex:2" onclick="nextCreate()">Next →</button></div>';
+  document.body.appendChild(d);
+  window.scrollTo(0,0);
+}
+     </script><style>
+input:not([type="checkbox"]),textarea,select{
+  width:100% !important;box-sizing:border-box;
+  padding:14px 16px !important;margin:6px 0 14px 0 !important;
+  border:1.5px solid #e2e8f0 !important;border-radius:14px !important;
+  font-size:16px;background:#fff;outline:none;
+}
+input[type="checkbox"]{width:20px;height:20px;vertical-align:middle}
+</style>
+<script>
+listingOpen=function(){return true};
+payAndSubmit=function(){
+  var old=document.getElementById("payModal");if(old)old.remove();
+  var d=document.createElement("div");d.id="payModal";
+  d.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:500;display:flex;align-items:flex-end";
+  d.innerHTML='<div style="background:#fff;width:100%;border-radius:26px 26px 0 0;padding:24px;box-sizing:border-box">'
+  +'<div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">HARINI FARMS</h2><button onclick="document.getElementById(\'payModal\').remove()" style="border:0;background:#f1f5f9;width:38px;height:38px;border-radius:50%;font-size:18px">✕</button></div>'
+  +'<p style="color:#64748b">Listing Verification Fee</p>'
+  +'<h1 style="margin:8px 0">₹29.00</h1>'
+  +'<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:16px;margin:16px 0">'
+  +'<label style="display:block;padding:10px 0"><input type="radio" name="payType" checked> 📱 UPI (PhonePe / GPay / Paytm)</label>'
+  +'<label style="display:block;padding:10px 0"><input type="radio" name="payType"> 💳 Card</label>'
+  +'<label style="display:block;padding:10px 0"><input type="radio" name="payType"> 🏦 Net Banking</label></div>'
+  +'<button onclick="paySuccess29()" style="width:100%;padding:17px;border:0;border-radius:16px;background:#16a34a;color:#fff;font-size:17px;font-weight:bold">Pay ₹29 Securely 🔒</button>'
+  +'<p style="text-align:center;color:#94a3b8;font-size:13px">Secured by Razorpay</p></div>';
+  document.body.appendChild(d);
+};
+function paySuccess29(){
+  document.getElementById("payModal").remove();
+  var p=document.getElementById("preview3");if(p)p.remove();
+  alert("Payment Success broh ✅\nListing Under Review ki vellindhi");
+}
+</script><style>
+input[type="radio"]{
+  width:20px !important;height:20px;
+  padding:0 !important;margin:0 10px 0 0 !important;
+  vertical-align:middle;accent-color:#16a34a;
+}
+#payModal label{
+  display:flex !important;align-items:center;
+  font-size:16px;
+}
+</style><script>
+document.addEventListener("click",function(e){
+  var b=e.target.closest("button");
+  if(!b||!b.innerText.includes("Update Farm GPS"))return;
+  e.preventDefault();e.stopPropagation();
+  b.innerText="📍 Location theesthunna...";
+  navigator.geolocation.getCurrentPosition(function(p){
+    var lat=p.coords.latitude,lng=p.coords.longitude;
+    window.kodiLat=lat;window.kodiLng=lng;
+    b.innerText="✅ GPS Locked: "+lat.toFixed(5)+", "+lng.toFixed(5);
+    document.querySelectorAll("input").forEach(function(inp){
+      if(inp.value.includes("google.com/maps")){
+        inp.value="https://www.google.com/maps?q="+lat+","+lng;
+      }
+    });
+    fetch("https://nominatim.openstreetmap.org/reverse?format=json&lat="+lat+"&lon="+lng)
+    .then(function(r){return r.json()})
+    .then(function(j){
+      if(!j.address)return;
+      var place=j.address.village||j.address.town||j.address.city||"";
+      var state=j.address.state||"";
+      document.querySelectorAll("input").forEach(function(inp){
+        if(inp.value.includes("Telangana")&&place){
+          inp.value=place+", "+state;
+        }
+      });
+    }).catch(function(){});
+  },function(err){
+    b.innerText="📍 Update Farm GPS Coordinates";
+    alert("GPS raaledhu broh ❌\n"+err.message+"\nEditor lo raadhu, APK lo vastundhi. Phone Location ON chey.");
+  },{enableHighAccuracy:true,maximumAge:600000,timeout:10000});
+},true);
+    </script><script>
+document.addEventListener("click",function(e){
+  var b=e.target.closest("button");
+  if(!b||!b.innerText.includes("GPS"))return;
+  setTimeout(function(){
+    fetch("https://ipapi.co/json/")
+    .then(function(r){return r.json()})
+    .then(function(j){
+      if(!j.latitude)return;
+      b.innerText="✅ GPS Locked: "+j.latitude.toFixed(5)+", "+j.longitude.toFixed(5);
+      document.querySelectorAll("input").forEach(function(inp){
+        if(inp.value.includes("google.com/maps"))
+          inp.value="https://www.google.com/maps?q="+j.latitude+","+j.longitude;
+        if(inp.value.includes("Telangana")&&j.city)
+          inp.value=j.city+", "+j.region;
+      });
+    }).catch(function(){});
+  },6000);
+},true);
+    </script><script>
+var buyName="Kodi",buyPrice=0,buyAddr="Sai (Home)<br>Outsarangipalle, Telangana — 504299<br>Phone: 6304532738";
+document.addEventListener("click",function(e){
+  var b=e.target.closest("button");
+  if(!b||b.innerText.trim()!=="Buy Now")return;
+  e.preventDefault();e.stopPropagation();
+  var card=b;
+  for(var i=0;i<6;i++){card=card.parentElement;if(!card)break;
+    var m=card.innerText.match(/₹\s*([\d,]+)/);
+    if(m){buyPrice=parseInt(m[1].replace(/,/g,""));
+      buyName=card.innerText.split("\n").filter(function(x){return x.length>3&&!x.includes("₹")&&!x.includes("Chat")&&!x.includes("Buy")})[0]||"Kodi";
+      break;}
+  }
+  buyStep1();
+},true);
+function buyBox(html){
+  var old=document.getElementById("buyPage");if(old)old.remove();
+  var d=document.createElement("div");d.id="buyPage";
+  d.style.cssText="position:fixed;inset:0;background:#fff;z-index:600;overflow:auto;padding:18px;padding-bottom:110px;box-sizing:border-box;font-family:sans-serif";
+  d.innerHTML=html;document.body.appendChild(d);window.scrollTo(0,0);
+}
+function buyHead(step){
+  var s=["Address","Payment","Review","Confirm"],h='<div style="display:flex;align-items:center;gap:14px"><button onclick="document.getElementById(\'buyPage\').remove()" style="border:0;background:none;font-size:24px">‹</button><h2 style="margin:0">Checkout</h2></div><div style="display:flex;justify-content:space-between;margin:26px 4px">';
+  s.forEach(function(x,i){h+='<div style="text-align:center"><div style="width:34px;height:34px;margin:auto;border-radius:50%;line-height:34px;color:#fff;background:'+(i<step-1?"#16a34a":i==step-1?"#2563eb":"#e2e8f0")+'">'+(i<step-1?"✓":i+1)+'</div><small>'+x+'</small></div>'});
+  return h+"</div>";
+}
+function buyStep1(){
+  buyBox(buyHead(1)
+  +'<div onclick="buyGPS(this)" style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:18px;padding:18px"><b style="color:#1d4ed8">➤ Use Current Location</b><br><small style="color:#64748b">Auto-fill delivery address using GPS</small></div>'
+  +'<div onclick="buyAddAddr()" style="border:1.5px dashed #93c5fd;border-radius:18px;padding:18px;text-align:center;color:#2563eb;margin:16px 0"><b>+ Add New Address Manually</b></div>'
+  +'<h3>Select Delivery Address</h3>'
+  +'<div style="border:2px solid #2563eb;background:#eff6ff;border-radius:18px;padding:18px;line-height:1.7"><b>◉ Sai</b> <small>Home</small><span style="float:right;color:#2563eb">Default</span><br>'+buyAddr.split("<br>").slice(1).join("<br>")+'</div>'
+  +'<button onclick="buyStep3()" style="position:fixed;left:18px;right:18px;bottom:18px;padding:18px;border:0;border-radius:30px;background:#0f172a;color:#fff;font-size:17px;font-weight:bold">Deliver to this Address &nbsp;›</button>');
+}
+function buyGPS(el){
+  el.innerHTML='<b style="color:#1d4ed8">◌ Detecting your GPS location...</b>';
+  fetch("https://ipapi.co/json/").then(function(r){return r.json()}).then(function(j){
+    buyAddr="Sai (Home)<br>"+j.city+", "+j.region+" — "+j.postal+"<br>Phone: 6304532738";buyStep1();
+  }).catch(function(){buyStep1()});
+}
+function buyAddAddr(){
+  buyBox('<div style="display:flex;justify-content:space-between"><h2>Add Address</h2><button onclick="buyStep1()" style="border:0;background:none;font-size:22px">✕</button></div>'
+  +'<label><b>Full Name *</b></label><input id="baName" placeholder="Enter full name">'
+  +'<label><b>Mobile Number *</b></label><input id="baMob" placeholder="10-digit mobile number">'
+  +'<label><b>City *</b></label><input id="baCity" placeholder="Enter City">'
+  +'<label><b>State *</b></label><input id="baState" placeholder="Enter State">'
+  +'<label><b>Address Line 1 *</b></label><input id="baLine" placeholder="House / Flat / Building No.">'
+  +'<label><b>Pincode *</b></label><input id="baPin" placeholder="6-digit postal pincode">'
+  +'<button onclick="buySaveAddr()" style="width:100%;padding:17px;border:0;border-radius:16px;background:#2563eb;color:#fff;font-size:16px;font-weight:bold">Save Address</button>');
+}
+function buySaveAddr(){
+  var n=document.getElementById("baName").value,m=document.getElementById("baMob").value;
+  if(!n||m.length<10){alert("Name, Mobile correct ga rayi broh");return}
+  buyAddr=n+" (Home)<br>"+document.getElementById("baLine").value+", "+document.getElementById("baCity").value+", "+document.getElementById("baState").value+" — "+document.getElementById("baPin").value+"<br>Phone: "+m;
+  buyStep1();
+}
+function buyStep3(){
+  buyBox(buyHead(3)
+  +'<div style="background:#fef9c3;border:1px solid #fde68a;border-radius:18px;padding:18px;line-height:1.6"><b>🏠 Self Pickup Order (Delivery Not Available)</b><br><small>Payment taruvatha vendor farm location & contact vastundhi, akkadiki velli theesukovali.</small></div>'
+  +'<div style="border:1px solid #e2e8f0;border-radius:18px;padding:18px;margin-top:16px;line-height:1.7"><b>Delivery Address</b><span style="float:right;color:#2563eb" onclick="buyStep1()">Change</span><br>'+buyAddr+'</div>'
+  +'<div style="border:1px solid #e2e8f0;border-radius:18px;padding:18px;margin-top:16px"><b>Payment Method</b><br><br>💳 ONLINE</div>'
+  +'<div style="border:1px solid #e2e8f0;border-radius:18px;padding:18px;margin-top:16px"><b>Order Items</b><br><br>'+buyName+'<span style="float:right"><b>₹'+buyPrice.toLocaleString("en-IN")+'</b></span><br><small style="background:#f1f5f9;padding:4px 10px;border-radius:8px">Qty: 1 (Live Bird)</small></div>'
+  +'<div style="border:1px solid #e2e8f0;border-radius:18px;padding:18px;margin-top:16px;line-height:2"><b>Payment Breakdown</b><br>Items Subtotal <span style="float:right">₹'+buyPrice.toLocaleString("en-IN")+'</span><br>Delivery Charges <span style="float:right;color:#ea580c">Not included</span><br>Other Charges <span style="float:right;color:#16a34a">₹0 (Exempt)</span><hr><b>Total Payable <span style="float:right">₹'+buyPrice.toLocaleString("en-IN")+'</span></b></div>'
+  +'<button onclick="buyPay()" style="position:fixed;left:18px;right:18px;bottom:18px;padding:18px;border:0;border-radius:30px;background:#16a34a;color:#fff;font-size:17px;font-weight:bold">Pay ₹'+buyPrice.toLocaleString("en-IN")+' & Place Order ☑</button>');
+}
+function buyPay(){
+  var d=document.createElement("div");d.id="buyPayModal";
+  d.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:700;display:flex;align-items:flex-end";
+  d.innerHTML='<div style="background:#fff;width:100%;border-radius:26px 26px 0 0;padding:24px;box-sizing:border-box;font-family:sans-serif">'
+  +'<div style="display:flex;justify-content:space-between"><div><b style="font-size:19px">🛡️ HARINI FARMS</b><br><small style="color:#16a34a">🔒 Secured by Razorpay</small></div><button onclick="document.getElementById(\'buyPayModal\').remove()" style="border:0;background:#f1f5f9;width:38px;height:38px;border-radius:50%">✕</button></div>'
+  +'<div style="background:#f8fafc;border-radius:16px;padding:16px;margin:18px 0"><b>'+buyName+'</b><span style="float:right"><small>TOTAL PAYABLE</small><br><b style="color:#16a34a;font-size:20px">₹'+buyPrice.toLocaleString("en-IN")+'</b></span><br><small>Complete payment via ONLINE</small></div>'
+  +'<small style="color:#64748b"><b>SELECT PAYMENT METHOD</b></small>'
+  +'<label style="display:flex;align-items:center;border:2px solid #16a34a;background:#f0fdf4;border-radius:16px;padding:16px;margin:12px 0"><input type="radio" name="bp" checked><span><b>UPI / QR Code</b> <small style="color:#16a34a">FASTEST</small><br><small>Google Pay, PhonePe, Paytm, BHIM</small></span></label>'
+  +'<label style="display:flex;align-items:center;border:1px solid #e2e8f0;border-radius:16px;padding:16px;margin:12px 0"><input type="radio" name="bp"><span><b>Credit / Debit Cards</b><br><small>Visa, Mastercard, RuPay, Amex</small></span></label>'
+  +'<button onclick="buyDone()" style="width:100%;padding:17px;border:0;border-radius:16px;background:#15803d;color:#fff;font-size:17px;font-weight:bold">🔒 Pay ₹'+buyPrice.toLocaleString("en-IN")+' via Razorpay</button></div>';
+  document.body.appendChild(d);
+}
+function buyDone(){
+  document.getElementById("buyPayModal").remove();
+  buyBox(buyHead(4)+'<div style="text-align:center;padding-top:50px"><div style="font-size:70px">✅</div><h2>Order Placed broh!</h2><p style="color:#64748b;line-height:1.7">'+buyName+'<br>₹'+buyPrice.toLocaleString("en-IN")+' Payment Success<br>Vendor location & contact My Orders lo vastundhi</p><button onclick="document.getElementById(\'buyPage\').remove()" style="padding:16px 40px;border:0;border-radius:16px;background:#16a34a;color:#fff;font-weight:bold">Continue Shopping</button></div>');
+}
+                            </script><script>
+var buyMethod="UPI",buyApp="Google Pay";
+function buyStep2(){
+  var opts=[
+    ["UPI","⚡","Pay via any UPI app","Pay securely using Google Pay, PhonePe, Paytm, or any UPI app via Razorpay."],
+    ["Credit / Debit Card","💳","Visa, Mastercard, RuPay",""],
+    ["HARINI Wallet","👛","Balance: ₹0",""],
+    ["Net Banking","🏦","All major banks supported",""]
+  ];
+  var h=buyHead(2)+"<h3>Choose Payment Method</h3>";
+  opts.forEach(function(o){
+    var sel=buyMethod==o[0];
+    h+='<div onclick="buyMethod=\''+o[0]+'\';buyStep2()" style="border:'+(sel?"2px solid #2563eb":"1px solid #e2e8f0")+';border-radius:18px;padding:18px;margin:14px 0">'
+    +'<span style="font-size:20px;color:#2563eb">'+(sel?"◉":"○")+'</span> <span style="background:#eff6ff;padding:10px;border-radius:12px">'+o[1]+'</span> <b>'+o[0]+'</b><span style="float:right">'+(sel?"⌃":"⌄")+'</span>'
+    +'<br><small style="color:#64748b;margin-left:82px">'+o[2]+'</small>'
+    +(sel&&o[3]?'<hr style="border:0;border-top:1px solid #e2e8f0;margin:16px 0"><p style="color:#475569;line-height:1.6">'+o[3]+'</p><b>🟢 GPay &nbsp; paytm &nbsp; 🟠 BHIM</b>':"")
+    +'</div>';
+  });
+  h+='<button onclick="buyStep3()" style="position:fixed;left:18px;right:18px;bottom:18px;padding:18px;border:0;border-radius:30px;background:#0f172a;color:#fff;font-size:17px;font-weight:bold">Continue to Review &nbsp;›</button>';
+  buyBox(h);
+}
+function buyStep3(){
+  buyBox(buyHead(3)
+  +'<div style="background:#fef9c3;border:1px solid #fde68a;border-radius:18px;padding:18px;line-height:1.6"><b>🏠 Self Pickup Order (Delivery Not Available)</b><br><small>Payment taruvatha vendor farm location & contact vastundhi.</small></div>'
+  +'<div style="border:1px solid #e2e8f0;border-radius:18px;padding:18px;margin-top:16px;line-height:1.7"><b>Delivery Address</b><span style="float:right;color:#2563eb" onclick="buyStep1()">Change</span><br>'+buyAddr+'</div>'
+  +'<div style="border:1px solid #e2e8f0;border-radius:18px;padding:18px;margin-top:16px"><b>Payment Method</b><span style="float:right;color:#2563eb" onclick="buyStep2()">Change</span><hr style="border:0;border-top:1px solid #e2e8f0;margin:14px 0">💳 <b>'+buyMethod+'</b></div>'
+  +'<div style="border:1px solid #e2e8f0;border-radius:18px;padding:18px;margin-top:16px"><b>Order Items</b><br><br>'+buyName+'<span style="float:right"><b>₹'+buyPrice.toLocaleString("en-IN")+'</b></span><br><small style="background:#f1f5f9;padding:4px 10px;border-radius:8px">Qty: 1 (Live Bird)</small> <span style="float:right">🗑️</span></div>'
+  +'<div style="border:1px solid #e2e8f0;border-radius:18px;padding:18px;margin-top:16px;line-height:2"><b>Payment Breakdown</b><br>Items Subtotal <span style="float:right">₹'+buyPrice.toLocaleString("en-IN")+'</span><br>Delivery Charges <span style="float:right;color:#ea580c">Not included</span>'
+  +'<div style="background:#fffbeb;border:1px solid #fde68a;border-radius:14px;padding:14px;line-height:1.6;font-size:14px">🚚 Delivery is not included in this price. Self pickup or delivery arranged directly with the seller.<br>ఈ ధరలో డెలివరీ ఉండదు. పికప్ లేదా డెలివరీ అమ్మకందారుతో నేరుగా మాట్లాడుకోవాలి.</div>'
+  +'Other Charges <span style="float:right;color:#16a34a">₹0 (Exempt)</span><hr><b>Total Payable <span style="float:right">₹'+buyPrice.toLocaleString("en-IN")+'</span></b></div>'
+  +'<button onclick="buyPay()" style="position:fixed;left:18px;right:18px;bottom:18px;padding:18px;border:0;border-radius:30px;background:#16a34a;color:#fff;font-size:17px;font-weight:bold">Pay ₹'+buyPrice.toLocaleString("en-IN")+' & Place Order ☑</button>');
+}
+function buyPay(){
+  var apps=["Google Pay","PhonePe","Amazon Pay UPI","BHIM","Paytm","Tata Neu UPI","POP UPI","Super.Money","CRED UPI","MobiKwik","Others"];
+  var h='<div style="background:#0f172a;color:#fff;margin:-18px -18px 0;padding:18px"><span onclick="buyStep3()">←</span> <b>HARINI FARMS Payment</b><span style="float:right" onclick="buyStep3()">✕</span><br><small>₹'+buyPrice.toLocaleString("en-IN")+' · Secure Razorpay Gateway</small></div>'
+  +'<div style="background:#065f46;color:#fff;margin:0 -18px;padding:18px"><span onclick="buyStep3()">←</span> <span style="border:1px solid #ffffff55;padding:10px 16px;border-radius:12px">'+buyName.charAt(0)+'</span> <b>'+buyName+'</b></div>'
+  +'<h2>UPI</h2><p style="color:#64748b">Available Offers</p>'
+  +'<div style="background:#ecfdf5;border-radius:24px;padding:14px">🟠 Get upto ₹125 cashback using BHIM &nbsp; <span style="color:#16a34a">View all</span></div>'
+  +'<input placeholder="🔍 Search UPI apps" style="margin-top:16px">'
+  +'<p style="color:#64748b">Suggested Apps</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">';
+  apps.forEach(function(a){
+    h+='<div onclick="buyApp=\''+a+'\';buyPay()" style="border:'+(buyApp==a?"2px solid #16a34a":"1px solid #e2e8f0")+';border-radius:14px;padding:18px"><b>'+a+'</b></div>';
+  });
+  h+='</div><p style="text-align:center;color:#94a3b8;font-size:13px">By proceeding, I agree to Razorpay Privacy Notice</p>'
+  +'<div style="position:fixed;left:0;right:0;bottom:0;background:#fff;padding:14px 18px;display:flex;gap:16px;align-items:center;box-shadow:0 -2px 12px #0001"><div><b>₹'+buyPrice.toLocaleString("en-IN")+'</b><br><small>View Details ⌃</small></div>'
+  +'<button onclick="buyDone()" style="flex:1;padding:17px;border:0;border-radius:14px;background:#052e16;color:#fff;font-size:16px;font-weight:bold">Continue</button></div>';
+  buyBox(h);
+}
+                                                                          </script><script>
+function buyDone(){
+  buyBox(buyHead(4)
+  +'<div style="text-align:center;padding-top:50px">'
+  +'<div style="font-size:70px">✅</div>'
+  +'<h2>Order Placed broh!</h2>'
+  +'<p style="color:#64748b;line-height:1.8">'
+  +buyName+'<br><b>₹'+buyPrice.toLocaleString("en-IN")+'</b> Payment Success<br>'
+  +buyApp+' dwara pay chesav<br>'
+  +'Vendor location & contact My Orders lo vastundhi</p>'
+  +'<button onclick="document.getElementById(\'buyPage\').remove()" style="padding:16px 40px;border:0;border-radius:16px;background:#16a34a;color:#fff;font-weight:bold">Continue Shopping</button>'
+  +'</div>');
+}
+                                                                          </script><script>
+document.addEventListener("click",function(e){
+  var b=e.target.closest("button");
+  if(!b||b.innerText.trim()!=="Continue")return;
+  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+  var old=document.getElementById("buyPage");if(old)old.remove();
+  var d=document.createElement("div");
+  d.style.cssText="position:fixed;inset:0;background:#fff;z-index:900;overflow:auto;padding:24px;box-sizing:border-box;font-family:sans-serif;text-align:center";
+  d.innerHTML='<div style="padding-top:70px"><div style="font-size:75px">✅</div>'
+  +'<h2>Order Placed broh!</h2>'
+  +'<p style="color:#64748b;line-height:1.8">'+buyName+'<br><b>₹'+buyPrice.toLocaleString("en-IN")+'</b> Payment Success<br>'+buyApp+' dwara pay chesav<br>Vendor location & contact My Orders lo vastundhi</p>'
+  +'<button onclick="this.parentElement.parentElement.remove()" style="padding:16px 40px;border:0;border-radius:16px;background:#16a34a;color:#fff;font-weight:bold">Continue Shopping</button></div>';
+  document.body.appendChild(d);
+},true);
+                                                                          </script></body></html>
