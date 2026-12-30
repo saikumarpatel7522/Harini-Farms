@@ -18,8 +18,8 @@ jobs:
       - name: Install Capacitor
         run: |
           npm init -y
-          npm install @capacitor/core @capacitor/android @capacitor/geolocation
-          npm install -D @capacitor/cli
+          npm install @capacitor/core@6 @capacitor/android@6 @capacitor/geolocation@6
+          npm install -D @capacitor/cli@6
           npx cap init "Harini Farms" com.harinifarms.app --web-dir=www
           npx cap add android
           npx cap sync android
