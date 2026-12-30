@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HARINI FARMS</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f8f9fb;padding-bottom:78px}
+#splash{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fbfcfe}
+.logo{display:flex;align-items:center;gap:8px}
+.bird{font-size:62px;transform:scaleX(-1);display:inline-block}
+.logo h1{color:#063a8a;font-size:38px;letter-spacing:1px}
+.tag{margin-top:38px;font-weight:bold;font-size:15px}
+.btn{display:none;margin-top:55px;width:300px;max-width:82vw;height:58px;border:0;border-radius:40px;background:#2f6df6;color:#fff;font-size:18px;font-weight:bold;box-shadow:0 8px 20px #2f6df655}
+#loadBox{width:82vw;margin-top:65px;display:none}
+#chicken{font-size:26px;position:relative;left:0;transition:left 2s linear}
+.loadLine{height:3px;background:#e5e7eb}
+#loadFill{height:3px;background:#111827;width:0;transition:width 2s linear}
+#app{display:none}
+header{background:#fff;padding:12px;display:flex;align-items:center;gap:8px}
+.hlogo{display:flex;align-items:center;gap:3px}
+.hlogo .bird{font-size:34px}
+.hlogo b{color:#063a8a;font-size:20px}
+.loc{background:#f8fafc;border:1px solid #eef2f7;border-radius:25px;padding:9px 12px;font-size:13px;max-width:140px;white-space:nowrap;overflow:hidden}
+.icons{margin-left:auto;display:flex;align-items:center;gap:16px;font-size:22px}
+.bell{position:relative}
+.bell span{position:absolute;top:-8px;right:-8px;background:red;color:#fff;font-size:11px;width:18px;height:18px;border-radius:50%;display:grid;place-items:center}
+.profile{background:#159947;color:#fff;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:bold}
+.searchrow{display:flex;gap:10px;padding:8px 14px 14px;background:#fff}
+.search{flex:1;display:flex;align-items:center;gap:10px;border:1px solid #e2e8f0;border-radius:16px;padding:0 16px;color:#94a3b8}
+.search input{border:0;outline:0;height:54px;width:100%;font-size:16px}
+.filter{border:1px solid #e2e8f0;background:#fff;border-radius:16px;padding:0 16px;font-size:15px}
+.banner{margin:14px;border-radius:22px;color:#fff;padding:24px;min-height:185px;position:relative;overflow:hidden}
+.banner small{opacity:.85}
+.banner h2{font-size:27px;margin:7px 0 10px}
+.banner p{opacity:.9;line-height:1.4;width:60%}
+.browse{margin-top:18px;background:#fff;color:#1769ff;border:0;border-radius:12px;padding:12px 24px;font-weight:bold}
+.art{position:absolute;right:16px;bottom:18px;font-size:72px}
+.dots{text-align:center}
+.dots i{display:inline-block;width:8px;height:8px;border-radius:10px;background:#cbd5e1;margin:3px}
+.dots i.on{width:30px;background:#111827}
+.tabs{margin:14px;background:#f1f5f9;border-radius:30px;display:flex;padding:4px}
+.tabs button{flex:1;border:0;background:none;padding:14px;border-radius:30px;font-size:16px;color:#64748b}
+.tabs button.on{background:#111827;color:#fff;font-weight:bold}
+.sec{padding:8px 16px}
+.secHead{display:flex;justify-content:space-between;align-items:start}
+.sec h2{font-size:21px}
+.sec .sub{color:#64748b;font-size:13px;margin-top:4px}
+.see{color:#1769ff;font-size:14px}
+.finding{text-align:center;color:#64748b;padding:28px 0;font-size:14px}
+.finding .fc{font-size:22px;animation:walk 1.2s ease-in-out infinite alternate}
+@keyframes walk{from{transform:translateX(-55px)}to{transform:translateX(55px)}}
+.notice{background:#eff6ff;border:1px solid #bfdbfe;border-radius:14px;padding:14px;margin:14px 0;color:#334155;font-size:14px;line-height:1.45}
+.notice b{color:#1d4ed8}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 10px #0001}
+.pic{height:130px;display:grid;place-items:center;font-size:76px;position:relative;background:linear-gradient(135deg,#fef3c7,#fed7aa)}
+.dist{position:absolute;left:8px;top:8px;background:#111827;color:#fff;font-size:11px;padding:5px 8px;border-radius:8px}
+.heart{position:absolute;right:8px;top:8px;background:#fff;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:18px}
+.cardBody{padding:12px}
+.cardBody h3{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.price{font-weight:bold;margin:8px 0}
+.price s{color:#94a3b8;font-weight:normal;font-size:13px}
+.seller{color:#1769ff;font-size:13px}
+.place,.new{color:#64748b;font-size:12px;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cardBtns{display:flex;gap:8px;margin-top:12px}
+.cardBtns button{flex:1;padding:11px 0;border-radius:10px;border:1px solid #cbd5e1;background:#fff;font-weight:bold}
+.cardBtns .buy{background:#111827;color:#fff;border:0}
+.bottom{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e5e7eb;display:flex;z-index:5}
+.bottom div{flex:1;text-align:center;padding:9px 0 7px;color:#64748b;font-size:12px}
+.bottom div span{display:block;font-size:22px}
+.bottom div.on{color:#111827;font-weight:bold}
+#sheetBg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:10}
+#sheet{position:absolute;left:0;right:0;bottom:0;top:105px;background:#fff;border-radius:28px 28px 0 0;padding:12px 22px;overflow:auto;animation:up .25s}
+@keyframes up{from{transform:translateY(60px)}}
+.handle{width:55px;height:5px;background:#cbd5e1;border-radius:10px;margin:0 auto 20px}
+#sheet h2{font-size:22px}
+#sheet .sub{color:#64748b;margin:5px 0 18px;font-size:14px}
+.close{position:absolute;right:24px;top:45px;font-size:26px;background:none;border:0}
+.locSearch{display:flex;gap:12px;align-items:center;background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:0 16px;margin-bottom:10px}
+.locSearch input{border:0;outline:0;background:none;height:54px;width:100%;font-size:16px}
+.row{display:flex;gap:14px;align-items:center;padding:15px 6px;border-bottom:1px solid #f1f5f9;cursor:pointer;border-radius:14px}
+.row.sel{background:#ecfdf5}
+.row b{font-size:16px}
+.row p{color:#64748b;margin-top:3px;font-size:13px}
+.circle{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:22px;background:#eff6ff;flex-shrink:0}
+.green{background:#ecfdf5}
+.hubs{color:#94a3b8;font-weight:bold;letter-spacing:1px;margin:22px 0 6px;font-size:13px}
+.pin{font-size:19px;color:#64748b;width:34px;text-align:center}
+.tick{margin-left:auto;background:#111827;color:#fff;width:26px;height:26px;border-radius:50%;display:grid;place-items:center}
+.spin{width:24px;height:24px;border:3px solid #bfdbfe;border-top-color:#1769ff;border-radius:50%;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+#gpsPop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20}
+.gpsBox{background:#f7f8ec;margin:150px 22px;border-radius:28px;padding:28px 26px}
+.gpsBox h3{font-size:20px;line-height:1.35;font-weight:normal}
+.gpsBox p{margin:16px 0;line-height:1.5;font-size:15px}
+.gpsRow{display:flex;gap:16px;margin:18px 0;line-height:1.5;font-size:15px}
+.gpsRow span{color:#556b1f;font-size:22px}
+.gpsBox a{color:#556b1f}
+#gpsWait{display:none;color:#b91c1c;font-weight:bold}
+.gpsBtns{display:flex;gap:12px;justify-content:flex-end;margin-top:22px}
+.gpsBtns button{border-radius:30px;padding:13px 24px;font-size:16px}
+.noBtn{background:none;border:1px solid #777}
+.onBtn{background:#435c14;color:#fff;border:0}
+</style>
+</head>
+<body>
+
+<div id="splash">
+  <div class="logo"><span class="bird">🦅</span><h1>HARINI FARMS</h1></div>
+  <p class="tag">India's Most Premier Rooster Marketplace</p>
+  <div id="loadBox"><div id="chicken">🐔</div><div class="loadLine"><div id="loadFill"></div></div></div>
+  <button class="btn" id="startBtn" onclick="openApp()">Get Started &nbsp;→</button>
+</div>
+
+<div id="app">
+  <header>
+    <div class="hlogo"><span class="bird">🦅</span><b>HARINI FARMS</b></div>
+    <button class="loc" id="locBtn" onclick="openSheet()">📍 Pothepalle ⌄</button>
+    <div class="icons"><div class="bell">🔔<span>3</span></div><div>♡</div><div class="profile">S</div></div>
+  </header>
+  <div class="searchrow">
+    <div class="search">🔍<input placeholder="Search by Name" oninput="renderProducts(this.value)"></div>
+    <button class="filter">☰ Filter</button>
+  </div>
+  <div class="banner" id="banner"></div>
+  <div class="dots" id="dots"></div>
+  <div class="tabs">
+    <button class="on" onclick="tab(this)">Products</button>
+    <button onclick="tab(this)">Vendors</button>
+  </div>
+  <div class="sec">
+    <div class="secHead"><div><h2>Recommended For You</h2><p class="sub">New and popular birds for you</p></div><span class="see">See All &gt;</span></div>
+    <div id="recBox"></div>
+  </div>
+  <div class="sec">
+    <div class="secHead"><div><h2 id="nearTitle">Products Near Pothepalle</h2><p class="sub" id="nearSub">Available in &amp; around Pothepalle</p></div><span class="see">See All &gt;</span></div>
+    <div id="nearBox"></div>
+  </div>
+  <nav class="bottom">
+    <div class="on"><span>🏪</span>Marketplace</div>
+    <div><span>🛍️</span>Store</div>
+    <div><span>🐷</span>Savings</div>
+    <div><span>🛡️</span>Vendor</div>
+    <div><span>💬</span>Chat</div>
+  </nav>
+</div>
+
+<div id="sheetBg"><div id="sheet">
+  <div class="handle"></div>
+  <button class="close" onclick="closeSheet()">✕</button>
+  <h2>Choose Location</h2>
+  <p class="sub">Select your poultry market city</p>
+  <div class="locSearch">🔍<input id="locInput" placeholder="Search city or state..." oninput="searchPlace(this.value)"></div>
+  <div id="locList"></div>
+</div></div>
+
+<div id="gpsPop"><div class="gpsBox">
+  <h3>For a better experience, your device will need to use Location Accuracy</h3>
+  <p>The following settings should be on:</p>
+  <div class="gpsRow"><span>📍</span><div>Device location</div></div>
+  <div class="gpsRow"><span>◎</span><div>Location Accuracy, which provides more accurate location for apps and services. To do this, Google periodically processes information about device sensors and wireless signals from your device to crowdsource wireless signal locations. These are used without identifying you to improve location accuracy and location-based services and to improve, provide, and maintain Google's services based on Google's and third parties' legitimate interests to serve users' needs. This may use cellular data when you are not connected to Wi-Fi.</div></div>
+  <p>You can change this at any time in location settings. <a>Manage settings</a> or <a>learn more</a></p>
+  <p id="gpsWait"></p>
+  <div class="gpsBtns">
+    <button class="noBtn" onclick="noThanks()">No thanks</button>
+    <button class="onBtn" id="turnBtn" onclick="turnOn()">Turn on</button>
+  </div>
+</div></div>
+
+<script>
+let slides=[
+{bg:"#123fbc",t:"Premium Roosters",p:"500+ verified listings from trusted farms",a:"🐓"},
+{bg:"#07864b",t:"Subscribe & Save",p:"Unlock exclusive member pricing & guides",a:"⭐"},
+{bg:"#d96c00",t:"Easy EMI Plans",p:"Own your dream bird from ₹2,083/month",a:"🐓"}
+],i=0,timer,startX=0,appOpened=false,gpsTimer=null,decided=false;
+let selectedLocation={name:"Pothepalle",lat:19.35,lon:79.48};
+
+let hubs=[["Hyderabad","Telangana",17.385,78.486],["Vijayawada","Andhra Pradesh",16.506,80.648],["Visakhapatnam","Andhra Pradesh",17.686,83.218],["Guntur","Andhra Pradesh",16.306,80.436],["Tirupati","Andhra Pradesh",13.628,79.419],["Warangal","Telangana",17.968,79.594],["Karimnagar","Telangana",18.438,79.128],["Nizamabad","Telangana",18.672,78.094],["Kurnool","Andhra Pradesh",15.828,78.037],["Rajahmundry","Andhra Pradesh",17.000,81.804],["Bangalore","Karnataka",12.971,77.594],["Chennai","Tamil Nadu",13.082,80.270],["Mumbai","Maharashtra",19.076,72.877],["Delhi","Delhi",28.613,77.209],["Pune","Maharashtra",18.520,73.856],["Kolkata","West Bengal",22.572,88.363],["Coimbatore","Tamil Nadu",11.016,76.955],["Madurai","Tamil Nadu",9.925,78.119],["Salem","Tamil Nadu",11.664,78.146],["Tirupur","Tamil Nadu",11.108,77.341],["Nagpur","Maharashtra",21.145,79.088],["Surat","Gujarat",21.170,72.831],["Ahmedabad","Gujarat",23.022,72.571]];
+
+let products=[
+{name:"abras",price:4000,old:"",seller:"Breeders",city:"Sirpur (t)",state:"Telangana",lat:19.51,lon:79.57},
+{name:"sethuva",price:4000,old:"",seller:"Breeders",city:"Sirpur (t)",state:"Telangana",lat:19.51,lon:79.57},
+{name:"Bhimavaram metta",price:40000,old:"",seller:"Balakrishna",city:"Hyderabad",state:"Telangana",lat:17.385,lon:78.486},
+{name:"Aseel kagar vidikallu (tekara line)",price:6500,old:8000,seller:"kaveti samba",city:"Hyderabad",state:"Telangana",lat:17.385,lon:78.486},
+{name:"Pacha kalla sethuva",price:12000,old:"",seller:"Charan Nallapati",city:"Guntur",state:"Andhra Pradesh",lat:16.306,lon:80.436},
+{name:"Pachakaki Punju",price:10000,old:5500,seller:"Bunty",city:"Guntur",state:"Andhra Pradesh",lat:16.306,lon:80.436}
+];
+
+function dist(a,b,c,d){
+  let R=6371,x=(c-a)*Math.PI/180,y=(d-b)*Math.PI/180;
+  let h=Math.sin(x/2)**2+Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(y/2)**2;
+  return Math.round(2*R*Math.asin(Math.sqrt(h)));
+}
+function card(p){
+  let km=selectedLocation.lat==null?"":dist(selectedLocation.lat,selectedLocation.lon,p.lat,p.lon);
+  return `<div class="card"><div class="pic">🐓<span class="dist">➤ ${km} km</span><span class="heart">♡</span></div>
+  <div class="cardBody"><h3>${p.name}</h3><div class="price">₹${p.price.toLocaleString("en-IN")} ${p.old?`<s>₹${p.old.toLocaleString("en-IN")}</s>`:""}</div>
+  <div class="seller">${p.seller}</div><div class="place">📍 ${p.city}, ${p.state} • ~${km} km</div><div class="new">☆ New (0)</div>
+  <div class="cardBtns"><button>💬 Chat</button><button class="buy">Buy Now</button></div></div></div>`;
+}
+function renderProducts(q=""){
+  let list=products.filter(p=>p.name.toLowerCase().includes(q.toLowerCase()));
+  if(selectedLocation.lat!=null)list.sort((a,b)=>dist(selectedLocation.lat,selectedLocation.lon,a.lat,a.lon)-dist(selectedLocation.lat,selectedLocation.lon,b.lat,b.lon));
+  recBox.innerHTML=`<div class="finding"><div class="fc">🐔</div>Finding recommendations...</div>`;
+  nearBox.innerHTML=`<div class="finding">Finding products near ${selectedLocation.name}...</div>`;
+  setTimeout(()=>{
+    recBox.innerHTML=`<div class="grid">${list.slice(0,2).map(card).join("")}</div>`;
+    let exact=list.some(p=>p.city.toLowerCase()==selectedLocation.name.toLowerCase());
+    nearBox.innerHTML=(exact?"":`<div class="notice">📍 <b>No products listed in ${selectedLocation.name}</b><br>Showing available products nearby instead. You can also check back later for new listings in ${selectedLocation.name}.</div>`)
+      +`<div class="grid">${list.map(card).join("")}</div>`;
+  },900);
+}
+function tab(el){document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("on"));el.classList.add("on")}
+
+function show(n){
+  i=(n+slides.length)%slides.length;let s=slides[i];
+  banner.style.background=s.bg;
+  banner.innerHTML=`<small>Featured</small><h2>${s.t}</h2><p>${s.p}</p><button class="browse">Browse Now</button><div class="art">${s.a}</div>`;
+  dots.innerHTML=slides.map((_,k)=>`<i onclick="go(${k})" class="${k==i?'on':''}"></i>`).join("");
+}
+function auto(){clearInterval(timer);timer=setInterval(()=>show(i+1),3000)}
+function go(n){show(n);auto()}
+banner.ontouchstart=e=>startX=e.touches[0].clientX;
+banner.ontouchend=e=>{let d=e.changedTouches[0].clientX-startX;if(d<-40)go(i+1);if(d>40)go(i-1)};
+
+function showLoading(){
+  gpsPop.style.display="none";loadBox.style.display="block";startBtn.style.display="none";
+  chicken.style.left="0";loadFill.style.width="0";
+  setTimeout(()=>{chicken.style.left="92%";loadFill.style.width="100%"},50);
+  setTimeout(()=>{loadBox.style.display="none";startBtn.style.display="block"},2200);
+}
+function noThanks(){clearInterval(gpsTimer);decided=true;showLoading()}
+function openApp(){appOpened=true;splash.style.display="none";app.style.display="block";show(0);auto();renderProducts()}
+function openSheet(){sheetBg.style.display="block";locInput.value="";showHubs()}
+function closeSheet(){sheetBg.style.display="none"}
+
+function showHubs(spinning){
+  locList.innerHTML=`
+  <div class="row" onclick="trackGPS()"><div class="circle">${spinning?'<div class="spin"></div>':'◎'}</div><div><b>Use Current Location</b><p>${spinning?'GPS ON chey, track chesthunna...':'Detect city using GPS coordinates'}</p></div></div>
+  <div class="row" onclick="selectPlace('All India',null,null)"><div class="circle green">🌐</div><div><b>Show All of India</b><p>Clear filters to view all products</p></div></div>
+  <p class="hubs">MAJOR POULTRY HUBS</p>`+
+  hubs.map(h=>{
+    let sel=selectedLocation.name==h[0];
+    return `<div class="row ${sel?'sel':''}" onclick="selectPlace('${h[0]}',${h[2]},${h[3]})"><div class="pin">📍</div><div><b>${h[0]}</b><p>${h[1]}</p></div>${sel?'<div class="tick">✓</div>':''}</div>`;
+  }).join("");
+}
+function setLocation(name,lat,lon){
+  selectedLocation={name,lat,lon};
+  locBtn.innerText="📍 "+name+" ⌄";
+  nearTitle.innerText="Products Near "+name;
+  nearSub.innerText="Available in & around "+name;
+}
+function selectPlace(name,lat,lon){
+  clearInterval(gpsTimer);
+  setLocation(name,lat,lon);
+  closeSheet();
+  if(appOpened)renderProducts();
+}
+let searchTimer;
+function searchPlace(q){
+  clearTimeout(searchTimer);
+  if(q.trim().length<3){showHubs();return}
+  locList.innerHTML="<p style='padding:20px'>Searching...</p>";
+  searchTimer=setTimeout(async()=>{
+    let r=await fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=in&addressdetails=1&limit=10&q="+encodeURIComponent(q));
+    let d=await r.json();
+    locList.innerHTML=d.length?d.map(x=>{
+      let a=x.address||{},name=a.village||a.town||a.city||a.suburb||x.name,state=a.state||"India";
+      return `<div class="row" onclick="selectPlace('${name.replace(/'/g,"")}',${x.lat},${x.lon})"><div class="pin">📍</div><div><b>${name}</b><p>${state}</p></div></div>`;
+    }).join(""):"<p style='padding:20px'>Location dorakaledhu</p>";
+  },500);
+}
+
+async function gotGPS(p){
+  if(decided&&!appOpened&&gpsPop.style.display!="block")return;
+  decided=true;
+  clearInterval(gpsTimer);
+  gpsPop.style.display="none";
+  let lat=p.coords.latitude,lon=p.coords.longitude;
+  try{
+    let r=await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}`);
+    let d=await r.json(),a=d.address||{};
+    setLocation(a.village||a.town||a.city||a.suburb||a.county||"Current Location",lat,lon);
+  }catch(e){setLocation("Current Location",lat,lon)}
+  closeSheet();
+  if(appOpened)renderProducts();else showLoading();
+}
+function gpsError(err){
+  if(decided)return;
+  decided=true;
+  loadBox.style.display="none";startBtn.style.display="none";
+  gpsPop.style.display="block";
+  gpsWait.style.display="block";
+  gpsWait.innerText=err.code==1
+    ? "⚠️ Browser lo Location permission Block aindhi broh. Paina ⋮ nokki Site settings → Location → Allow chey."
+    : "📍 Painunchi swipe chesi Location ON chey broh, automatic ga track chestha...";
+}
+function tryGPS(){
+  decided=false;
+  navigator.geolocation.getCurrentPosition(gotGPS,err=>{
+    decided=false;gpsError(err);
+  },{enableHighAccuracy:true,timeout:8000,maximumAge:0});
+}
+function turnOn(){
+  turnBtn.innerText="Tracking...";
+  tryGPS();
+  clearInterval(gpsTimer);
+  gpsTimer=setInterval(tryGPS,5000);
+}
+function trackGPS(){
+  showHubs(true);
+  tryGPS();
+  clearInterval(gpsTimer);
+  gpsTimer=setInterval(tryGPS,5000);
+}
+window.onload=()=>{
+  loadBox.style.display="block";startBtn.style.display="none";
+  chicken.style.left="0";loadFill.style.width="0";
+  setTimeout(()=>{chicken.style.left="92%";loadFill.style.width="100%"},50);
+  navigator.geolocation.getCurrentPosition(gotGPS,gpsError,{enableHighAccuracy:true,timeout:3000,maximumAge:0});
+};
+</script>
+</body>
+</html>
