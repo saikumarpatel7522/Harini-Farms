@@ -1276,4 +1276,47 @@ document.addEventListener("click",function(e){
   +'<button onclick="this.parentElement.parentElement.remove()" style="padding:16px 40px;border:0;border-radius:16px;background:#16a34a;color:#fff;font-weight:bold">Continue Shopping</button></div>';
   document.body.appendChild(d);
 },true);
-                                                                          </script></body></html>
+document.addEventListener('click',function(e){
+let el=e.target;
+for(let i=0;i<6 && el;i++){
+if((el.innerText||'').trim()==='S' || (el.innerText||'').trim().includes('Profile')){openProfile();return;}
+el=el.parentElement;
+}
+},true);                                                                          </script><script>
+function openProfile(){
+let old=document.getElementById('profilePage'); if(old)old.remove();
+let d=document.createElement('div');
+d.id='profilePage';
+d.style='position:fixed;inset:0;background:#f5f5f5;z-index:999;overflow:auto;padding:15px;font-family:Arial';
+d.innerHTML=`
+<button onclick="document.getElementById('profilePage').remove()" style="padding:10px 15px;border:0;border-radius:8px">← Back</button>
+<div style="background:#fff;padding:15px;border-radius:12px;margin:12px 0">
+<h2>${localStorage.getItem('name')||'Sai Kumar Patel'}</h2>
+<p>Mobile: ${localStorage.getItem('phone')||''}</p>
+<p>Village: ${localStorage.getItem('village')||''}</p>
+<button onclick="editProfile()" style="width:100%;padding:14px;border:0;border-radius:10px;background:#2e7d32;color:#fff">Edit Profile</button>
+</div>
+<div style="background:#fff;padding:15px;border-radius:12px;margin:12px 0">
+<h3>👑 Premium Plans</h3>
+<button onclick="alert('1 Month ₹149')" style="width:100%;padding:14px;margin:6px 0;border:0;border-radius:10px;background:#ff9800;color:#fff">1 Month - ₹149</button>
+<button onclick="alert('3 Months ₹399')" style="width:100%;padding:14px;margin:6px 0;border:0;border-radius:10px;background:#ff9800;color:#fff">3 Months - ₹399</button>
+<button onclick="alert('6 Months ₹699')" style="width:100%;padding:14px;margin:6px 0;border:0;border-radius:10px;background:#ff9800;color:#fff">6 Months - ₹699</button>
+<button onclick="alert('12 Months ₹1199')" style="width:100%;padding:14px;margin:6px 0;border:0;border-radius:10px;background:#ff9800;color:#fff">12 Months - ₹1199</button>
+</div>
+<div style="background:#fff;padding:15px;border-radius:12px;line-height:3">
+📦 My Orders<br>❤️ Wishlist<br>👛 Wallet - ₹0<br>🎁 Refer & Earn<br>🔔 Notifications<br>❓ Help & Support<br>⚙️ Settings<br>
+<span onclick="localStorage.clear();alert('Logout ayyav');location.reload()">🚪 Logout</span>
+</div>`;
+document.body.appendChild(d);
+}
+function editProfile(){
+let n=prompt('Name',localStorage.getItem('name')||'');
+let p=prompt('Mobile Number',localStorage.getItem('phone')||'');
+let v=prompt('Village',localStorage.getItem('village')||'');
+if(n)localStorage.setItem('name',n);
+if(p)localStorage.setItem('phone',p);
+if(v)localStorage.setItem('village',v);
+openProfile();
+}
+document.querySelector('.profile').onclick=openProfile;
+</script></body></html>
