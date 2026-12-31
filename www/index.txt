@@ -1899,4 +1899,19 @@ setInterval(function(){
     }
   });
 },700);
+</script>
+<script>
+document.addEventListener('click',function(e){
+  if(e.target.closest('.hfPage')) return;
+  let t=e.target;
+  for(let i=0;i<5 && t;i++){
+    if(t.textContent && t.textContent.trim().startsWith('Help & Support')){
+      e.preventDefault(); e.stopPropagation();
+      document.querySelectorAll('.hfPage').forEach(p=>p.classList.remove('on'));
+      document.getElementById('hfHelp').classList.add('on');
+      return;
+    }
+    t=t.parentElement;
+  }
+},true);
 </script></body></html>
