@@ -1266,6 +1266,7 @@ function buyDone(){
 document.addEventListener("click",function(e){
   var b=e.target.closest("button");
   if(!b||b.innerText.trim()!=="Continue")return;
+ if(document.body.innerText.includes('Order Summary'))return;
   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
   var old=document.getElementById("buyPage");if(old)old.remove();
   var d=document.createElement("div");
@@ -1319,4 +1320,39 @@ if(v)localStorage.setItem('village',v);
 openProfile();
 }
 document.querySelector('.profile').onclick=openProfile;
-</script></body></html>
+document.addEventListener('click',function(e){
+let el=e.target;
+for(let i=0;i<6&&el;i++){
+let t=(el.innerText||'').trim();
+if(t.includes('Help & Support')){
+e.preventDefault();e.stopPropagation();
+let old=document.getElementById('helpPage');if(old)old.remove();
+let d=document.createElement('div');d.id='helpPage';
+d.style='position:fixed;inset:0;background:#f5f5f5;z-index:9999;overflow:auto;padding:15px;font-family:sans-serif';
+d.innerHTML='<button onclick="document.getElementById(\'helpPage\').remove()" style="border:0;background:#fff;padding:10px 15px;border-radius:10px;font-size:18px">← Back</button><h2>Help & Support</h2><div style="background:#fff;padding:18px;border-radius:12px;line-height:1.8"><b>Order gurinchi?</b><br>My Orders lo vendor ni contact cheyandi.<br><br><b>Location tappu chupisthundha?</b><br>Location ON chesi, Use Current Location nokkandi.<br><br><b>Payment ayyindha?</b><br>Order Placed screen vasthe order confirm ayyinatte.</div>';
+document.body.appendChild(d);return;
+}
+if(t.includes('Use Current Location')){
+e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+let saved=localStorage.getItem('hf_city')||'Pothepalle';
+setCity(saved);
+navigator.geolocation.getCurrentPosition(function(p){
+fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude='+p.coords.latitude+'&longitude='+p.coords.longitude+'&localityLanguage=en').then(r=>r.json()).then(d=>setCity(d.locality||d.city||saved)).catch(()=>{});
+},function(){},{enableHighAccuracy:false,timeout:5000,maximumAge:600000});
+return;
+}
+el=el.parentElement;
+}
+},true);
+function setCity(c){
+localStorage.setItem('hf_city',c);
+document.querySelectorAll('button,div,span').forEach(function(el){
+let t=el.textContent.trim();
+if(el.children.length==0&&t.length<25&&/Pothepalle|Warangal|Hyderabad|Karimnagar|Guntur|Vijayawada|Bangalore|Sirpur|Kagaznagar/.test(t))el.textContent='📍 '+c+' ⌄';
+});
+let x=[...document.querySelectorAll('button,div,span')].find(e=>e.textContent.trim()=='✕'||e.textContent.trim()=='×');
+if(x)x.click();
+}
+let st=document.createElement('style');
+st.innerHTML='*{transition-duration:.1s!important;animation-duration:.2s!important;touch-action:manipulation}';
+document.head.appendChild(st);</script></body></html>
